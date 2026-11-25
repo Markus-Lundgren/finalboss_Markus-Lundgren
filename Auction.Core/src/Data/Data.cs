@@ -1,5 +1,7 @@
 namespace Auction.Core;
 
+using System.Data;
+using MySql.Data.MySqlClient;
 public static partial class Data
 {
 	static readonly string[] connections = File.ReadAllLines(GetConnectionPath());
@@ -16,7 +18,7 @@ public static partial class Data
 		// If we hit it, return the path
 		return Path.Combine(currentDirectory.FullName, "connection.txt");
 	}
-	private static string GetConnection()
+	private static string GetConnection
 	=> $"""
 		Server = {connections[0]};
 		Port = {connections[1]};
@@ -24,4 +26,7 @@ public static partial class Data
 		Password = {connections[3]};
 		Database = {connections[4]};
 	""";
+
+	public static IDbConnection GetDBConnection()
+		=> new MySqlConnection(GetConnection);
 }
