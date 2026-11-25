@@ -4,19 +4,19 @@ using System.Data;
 using MySql.Data.MySqlClient;
 public static partial class Data
 {
-	static readonly string[] connections = File.ReadAllLines(GetConnectionPath());
+	static readonly string[] connections = File.ReadAllLines(GetConnectionPath("connection.txt"));
 
 	//CRED: Timmy "VonRiddarn" Öhman
-	static string GetConnectionPath()
+	static string GetConnectionPath(string filename)
 	{
 		DirectoryInfo? currentDirectory = new DirectoryInfo(Directory.GetCurrentDirectory());
-		while (currentDirectory != null && !File.Exists(Path.Combine(currentDirectory.FullName, "connection.txt")))
+		while (currentDirectory != null && !File.Exists(Path.Combine(currentDirectory.FullName, filename)))
 			currentDirectory = currentDirectory.Parent;
 
 		if (currentDirectory == null)
 			throw new FileNotFoundException("Could not find a .env file in any parent directory.");
-		// If we hit it, return the path
-		return Path.Combine(currentDirectory.FullName, "connection.txt");
+
+		return Path.Combine(currentDirectory.FullName, filename);
 	}
 	private static string GetConnection
 	=> $"""
