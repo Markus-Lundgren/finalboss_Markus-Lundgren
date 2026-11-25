@@ -2,6 +2,8 @@ namespace Auction.Core;
 
 public static partial class Data
 {
+	static readonly string[] connections = File.ReadAllLines(GetConnectionPath());
+
 	//CRED: Timmy "VonRiddarn" Öhman
 	static string GetConnectionPath()
 	{
@@ -14,4 +16,12 @@ public static partial class Data
 		// If we hit it, return the path
 		return Path.Combine(currentDirectory.FullName, "connection.txt");
 	}
+	private static string GetConnection()
+	=> $"""
+		Server = {connections[0]};
+		Port = {connections[1]};
+		User = {connections[2]};
+		Password = {connections[3]};
+		Database = {connections[4]};
+	""";
 }
