@@ -13,7 +13,7 @@ public class User
 	public string FName { get; set; }
 	public string LName { get; set; }
 	public string SSN { get; set; }
-
+	public string Adress { get; set; }
 	string FullName => $"{FName} {LName}";
 
 }
