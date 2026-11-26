@@ -2,5 +2,18 @@ namespace Auction.Core;
 
 public class User
 {
+	public string Username { get; set; }
+	public string Email { get; set; }
+	public string Password { get; set; }
+	public DateTime CreatedAt { get; set; }
+	public bool IsBarred { get; set; }
+	public bool IsDeleted { get; set; }
+
+	//Info about person behind username
+	public string FName { get; set; }
+	public string LName { get; set; }
+	public string SSN { get; set; }
+
+	string FullName => $"{FName} {LName}";
 
 }
