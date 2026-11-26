@@ -1,6 +1,6 @@
-using Dapper;
-
 namespace Auction.Core;
+
+using Dapper;
 
 public static partial class Data
 {
