@@ -6,7 +6,7 @@ public static partial class Data
 {
 	static readonly string[] connections = File.ReadAllLines(GetFilepath("connection.txt"));
 
-	//CRED: Timmy "VonRiddarn" Öhman
+	//CRED: Timmy "VonRiddarn" Öhman, rework by me
 	static string GetFilepath(string filename)
 	{
 		DirectoryInfo? currentDirectory = new DirectoryInfo(Directory.GetCurrentDirectory());
