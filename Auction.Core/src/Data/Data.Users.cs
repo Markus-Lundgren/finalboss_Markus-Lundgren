@@ -2,6 +2,7 @@ namespace Auction.Core;
 
 using Dapper;
 using BCrypt.Net;
+using MySql.Data.MySqlClient;
 
 public static partial class Data
 {
@@ -14,27 +15,50 @@ public static partial class Data
 			return [.. db.Query<User>(query)];
 		}
 
+		/// <summary>Create a user if there is not already an existing one with the same Username, Email or SSN<br/>
+		/// If there exists a conflict don't add.
+		/// </summary>
+		/// <param name="user"></param>
+		/// <returns>Response with message depending on success or failure</returns>
 		public static Response Create(User user)
 		{
 			using var db = GetDBConnection();
+			// I might need two queries...
 
 			string query = """
 				INSERT INTO User(Username, Email, Password, CreatedAt, IsBarred, IsDeleted, FName, LName, Adress, SSN)
 				VALUES(@Username, @Email, @Password, @CreatedAt, False, False, @FName, @LName, @Adress, @SSN)
 			""";
 
-			int affectedRows = db.Execute(query,
-			new
+			try
 			{
-				user.Username,
-				user.Email,
-				Password = BCrypt.HashPassword(user.Password),
-				CreatedAt = DateTime.Now,
-				user.FName,
-				user.LName,
-				user.Adress,
-				user.SSN
-			});
+				db.Execute(query,
+				new
+				{
+					user.Username,
+					user.Email,
+					Password = BCrypt.HashPassword(user.Password),
+					CreatedAt = DateTime.Now,
+					user.FName,
+					user.LName,
+					user.Adress,
+					user.SSN
+				});
+			}
+			catch (MySqlException e) when (e.Number == 1062)
+			{
+				string findConflict = "SELECT * FROM User WHERE Username = @Username OR Email = @Email OR SSN = @SSN";
+				User[] u = [.. db.Query<User>(findConflict, new { user.Username, user.Email, user.SSN })];
+				if (u is null)
+					return new(1, "Something went wrong when trying to find conflict");
+
+				if (u.Any(u => u.Username == user.Username && !u.IsDeleted))
+					return new(1, $"{user.Username} is already used");
+				if (u.Any(u => u.Email == user.Email && !u.IsDeleted))
+					return new(1, $"{user.Email} is alread registered to another account");
+				if (u.Any(u => u.SSN == user.SSN && !u.IsDeleted))
+					return new(1, $"There is already an account registered for this person");
+			}
 
 			return new(0, null);
 		}
