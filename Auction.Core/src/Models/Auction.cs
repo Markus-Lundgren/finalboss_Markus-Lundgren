@@ -8,5 +8,5 @@ public class Auction
 	public DateTime CreationDate { get; set; }
 	public DateTime LastUpdated { get; set; }
 	public DateTime EndTime { get; set; }
-	public AuctionItem Item { get; set; }
+	public AuctionItem? Item { get; set; }
 }
