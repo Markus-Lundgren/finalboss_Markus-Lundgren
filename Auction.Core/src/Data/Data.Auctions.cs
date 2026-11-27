@@ -1,7 +1,6 @@
 namespace Auction.Core;
 
 using Dapper;
-using MySql.Data.MySqlClient;
 
 public static partial class Data
 {
@@ -49,8 +48,15 @@ public static partial class Data
 		public static void Create(int userId, DateTime? endDate)
 		{
 			using var db = GetDBConnection();
-			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW, NOW, @EndDate)";
+			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW(), NOW(), @EndDate)";
 			db.Execute(query, new { UserID = userId, EndDate = endDate });
+		}
+
+		public static void Publish(int id)
+		{
+			using var db = GetDBConnection();
+			string query = "UPDATE Auction SET StatusId = 2, LastUpdated = NOW() WHERE Id = @Id";
+			db.Execute(query, new { Id = id });
 		}
 	}
 }
