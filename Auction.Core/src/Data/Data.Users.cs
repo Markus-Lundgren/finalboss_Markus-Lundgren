@@ -38,5 +38,23 @@ public static partial class Data
 
 			return new(0, null);
 		}
+
+		public static (User?, Response) Login(string email, string password)
+		{
+			using var db = GetDBConnection();
+			string query = "SELECT * FROM User WHERE Email = @Email";
+			User? user = db.QueryFirstOrDefault<User>(query, new { Email = email });
+
+			if (user is null || user.IsDeleted)
+				return (null, new(1, $"No user found with email: {email}"));
+
+			if (BCrypt.Verify(password, user.Password))
+				return (null, new(1, $"Wrong password!"));
+
+			if (user.IsBarred)
+				return (null, new(1, $"{user.Username} | Your account is suspended"));
+
+			return (user, new(0, null));
+		}
 	}
 }
