@@ -51,12 +51,16 @@ public static partial class Data
 			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW(), NOW(), @EndDate)";
 			db.Execute(query, new { UserID = userId, EndDate = endDate });
 		}
-
 		public static void Publish(int id)
 		{
 			using var db = GetDBConnection();
-			string query = "UPDATE Auction SET StatusId = 2, LastUpdated = NOW() WHERE Id = @Id";
-			db.Execute(query, new { Id = id });
+			db.Execute("UPDATE Auction SET StatusId = 2, LastUpdated = @LastUpdated WHERE Id = @Id",
+			new { Id = id, LastUpdated = DateTime.Now });
+		}
+		public static void SetSold(int id)
+		{
+			using var db = GetDBConnection();
+			db.Execute("UPDATE Auction SET StatusId = 3 WHERE Id = @Id", new { Id = id });
 		}
 	}
 }
