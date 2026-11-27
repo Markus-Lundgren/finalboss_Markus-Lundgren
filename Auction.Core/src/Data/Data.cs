@@ -4,7 +4,7 @@ using System.Data;
 using MySql.Data.MySqlClient;
 public static partial class Data
 {
-	static readonly string[] connections = File.ReadAllLines(GetFilepath("connection.txt"));
+	static readonly string[] connection = File.ReadAllLines(GetFilepath("connection.txt"));
 
 	//CRED: Timmy "VonRiddarn" Öhman, rework by me
 	static string GetFilepath(string filename)
@@ -20,11 +20,11 @@ public static partial class Data
 	}
 	private static string GetConnection
 	=> $"""
-		Server = {connections[0]};
-		Port = {connections[1]};
-		User = {connections[2]};
-		Password = {connections[3]};
-		Database = {connections[4]};
+		Server = {connection[0]};
+		Port = {connection[1]};
+		User = {connection[2]};
+		Password = {connection[3]};
+		Database = {connection[4]};
 	""";
 
 	public static IDbConnection GetDBConnection()
