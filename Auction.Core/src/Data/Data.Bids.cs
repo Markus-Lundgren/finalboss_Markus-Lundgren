@@ -6,6 +6,23 @@ public static partial class Data
 {
 	public static class Bids
 	{
+		public static Response CreateBidForAuction(Bid bid)
+		{
+			using var db = GetDBConnection();
+			string query = """
+				INSERT INTO Bid(AuctionId, UserId, Amount, BidDate)
+				SELECT @AuctionId, @UserId, @Amount, @BidDate
+				FROM DUAL
+				WHERE @Amount > (
+					SELECT IFNULL(MAX(Amount),0)
+					FROM Bid b
+					WHERE AuctionId = @AuctionId
+				)
+			""";
+			if (db.Execute(query, new { bid.AuctionId, bid.UserId, bid.Amount, bid.BidDate }) < 1)
+				return new(1, "Bid amount is too low");
+			return new(0, null);
+		}
 		public static Bid[]? GetAllForAuction(int id)
 		{
 			using var db = GetDBConnection();
