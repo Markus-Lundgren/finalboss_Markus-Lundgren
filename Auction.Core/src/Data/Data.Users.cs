@@ -99,7 +99,8 @@ public static partial class Data
 
 			return new(0, null);
 		}
-		public static Response Suspend(User user)
+		///<summary>Suspend a user with ID</summary>
+		public static Response Suspend(int id)
 		{
 			using var db = GetDBConnection();
 			string query =
@@ -109,7 +110,7 @@ public static partial class Data
 				WHERE Id = @Id
 			""";
 
-			if (db.Execute(query, new { Id = user.Id }) < 1)
+			if (db.Execute(query, new { Id = id }) < 1)
 				return new(1, "Something went wrong when trying to suspend user.");
 
 			return new(0, null);

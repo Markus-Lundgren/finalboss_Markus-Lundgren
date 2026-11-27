@@ -17,4 +17,5 @@ public class User
 	public string Adress { get; set; }
 	string FullName => $"{FName} {LName}";
 
+	public List<Auction> AuctionWatchList = [];
 }
