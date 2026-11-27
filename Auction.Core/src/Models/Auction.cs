@@ -7,6 +7,6 @@ public class Auction
 	public int StatusId { get; set; }
 	public DateTime CreationDate { get; set; }
 	public DateTime LastUpdated { get; set; }
-	public DateTime EndTime { get; set; }
+	public DateTime? EndTime { get; set; }
 	public AuctionItem? Item { get; set; }
 }
