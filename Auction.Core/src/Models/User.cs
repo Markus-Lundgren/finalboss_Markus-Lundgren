@@ -7,7 +7,7 @@ public class User
 	public string Email { get; set; }
 	public string Password { get; set; }
 	public DateTime CreatedAt { get; set; }
-	public bool IsBarred { get; set; }
+	public bool IsSuspended { get; set; }
 	public bool IsDeleted { get; set; }
 
 	//Info about person behind username
