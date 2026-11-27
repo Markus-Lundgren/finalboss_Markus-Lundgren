@@ -26,5 +26,18 @@ public static partial class Data
 				return auction;
 			}, splitOn: "AuctionId")];
 		}
+
+		public static Auction? GetByAuctionId(int id)
+		{
+			using var db = GetDBConnection();
+			string query = """
+				SELECT a.*, i.* 
+				FROM Auction
+				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
+				WHERE a.Id = @Id
+			""";
+
+			return db.QueryFirstOrDefault(query, new { Id = id });
+		}
 	}
 }
