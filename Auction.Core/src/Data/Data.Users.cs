@@ -75,12 +75,12 @@ public static partial class Data
 			if (BCrypt.Verify(password, user.Password))
 				return (null, new(1, $"Wrong password!"));
 
-			if (user.IsBarred)
+			if (user.IsSuspended)
 				return (null, new(1, $"{user.Username} | Your account is suspended."));
 
 			return (user, new(0, null));
 		}
-
+		///<summary>Delete a user (soft). </summary>
 		public static Response Delete(User user)
 		{
 			using var db = GetDBConnection();
@@ -96,6 +96,21 @@ public static partial class Data
 
 			if (db.Execute(query, new { Id = user.Id }) < 1)
 				return new(1, "Something went wrong when trying to delete user.");
+
+			return new(0, null);
+		}
+		public static Response Suspend(User user)
+		{
+			using var db = GetDBConnection();
+			string query =
+			"""
+				UPDATE User SET
+				IsSuspended = TRUE
+				WHERE Id = @Id
+			""";
+
+			if (db.Execute(query, new { Id = user.Id }) < 1)
+				return new(1, "Something went wrong when trying to suspend user.");
 
 			return new(0, null);
 		}
