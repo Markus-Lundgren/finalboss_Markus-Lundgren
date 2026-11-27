@@ -21,7 +21,8 @@ public static partial class Data
 
 			return [.. db.Query<Auction, AuctionItem, Auction>(query, (auction, item) =>
 			{
-				auction.Item = item;
+				if(item is not null)
+					auction.Item = item;
 				return auction;
 			}, splitOn: "AuctionId")];
 		}
@@ -38,7 +39,8 @@ public static partial class Data
 
 			return db.Query<Auction, AuctionItem, Auction>(query, (auction, item) =>
 			{
-				auction.Item = item;
+				if (item is not null)
+					auction.Item = item;
 				return auction;
 			},
 			new { Id = id },
