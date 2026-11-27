@@ -16,7 +16,7 @@ public static partial class Data
 			using var db = GetDBConnection();
 			string query = """
 				SELECT a.*, i.* 
-				FROM Auction
+				FROM Auction a
 				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
 			""";
 
