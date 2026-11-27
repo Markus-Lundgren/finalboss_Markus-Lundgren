@@ -23,7 +23,6 @@ public static partial class Data
 		public static Response Create(User user)
 		{
 			using var db = GetDBConnection();
-			// I might need two queries...
 
 			string query = """
 				INSERT INTO User(Username, Email, Password, CreatedAt, IsBarred, IsDeleted, FName, LName, Adress, SSN)
@@ -47,17 +46,18 @@ public static partial class Data
 			}
 			catch (MySqlException e) when (e.Number == 1062)
 			{
+				//Two queries in one method...
 				string findConflict = "SELECT * FROM User WHERE Username = @Username OR Email = @Email OR SSN = @SSN";
 				User[] u = [.. db.Query<User>(findConflict, new { user.Username, user.Email, user.SSN })];
 				if (u is null)
-					return new(1, "Something went wrong when trying to find conflict");
+					return new(1, "Something went wrong when trying to find conflict.");
 
 				if (u.Any(u => u.Username == user.Username && !u.IsDeleted))
-					return new(1, $"{user.Username} is already used");
+					return new(1, $"{user.Username} is already used.");
 				if (u.Any(u => u.Email == user.Email && !u.IsDeleted))
-					return new(1, $"{user.Email} is alread registered to another account");
+					return new(1, $"{user.Email} is alread registered to another account.");
 				if (u.Any(u => u.SSN == user.SSN && !u.IsDeleted))
-					return new(1, $"There is already an account registered for this person");
+					return new(1, $"There is already an account registered for this person.");
 			}
 
 			return new(0, null);
@@ -76,7 +76,7 @@ public static partial class Data
 				return (null, new(1, $"Wrong password!"));
 
 			if (user.IsBarred)
-				return (null, new(1, $"{user.Username} | Your account is suspended"));
+				return (null, new(1, $"{user.Username} | Your account is suspended."));
 
 			return (user, new(0, null));
 		}
