@@ -80,5 +80,24 @@ public static partial class Data
 
 			return (user, new(0, null));
 		}
+
+		public static Response Delete(User user)
+		{
+			using var db = GetDBConnection();
+			string query =
+			"""
+				UPDATE User SET
+				Username = NULL,
+				Email = NULL,
+				SSN = NULL,
+				IsDeleted = TRUE
+				WHERE Id = @Id
+			""";
+
+			if (db.Execute(query, new { Id = user.Id }) < 1)
+				return new(1, "Something went wrong when trying to delete user.");
+
+			return new(0, null);
+		}
 	}
 }
