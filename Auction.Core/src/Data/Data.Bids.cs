@@ -1,4 +1,5 @@
 using Dapper;
+using MySql.Data.MySqlClient;
 
 namespace Auction.Core;
 
@@ -19,8 +20,19 @@ public static partial class Data
 					WHERE AuctionId = @AuctionId
 				)
 			""";
-			if (db.Execute(query, new { bid.AuctionId, bid.UserId, bid.Amount, bid.BidDate }) < 1)
-				return new(1, "Bid amount is too low");
+			try
+			{
+				if (db.Execute(query, new { bid.AuctionId, bid.UserId, bid.Amount, bid.BidDate }) < 1)
+					return new(1, "Bid amount is too low");
+			}
+			catch (MySqlException e) when (e.Number == 1452)
+			{
+				return new(1, "Auction does not exist");
+			}
+			catch (Exception)
+			{
+				return new(1, "Something went wrong");
+			}
 			return new(0, null);
 		}
 		public static Bid[]? GetAllForAuction(int id)
