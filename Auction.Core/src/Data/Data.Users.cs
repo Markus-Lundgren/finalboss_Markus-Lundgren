@@ -133,5 +133,34 @@ public static partial class Data
 				}
 			, new { SellerId = id }, splitOn: "AuctionId")];
 		}
+
+		public static Auction[] GetAllParticipatedAuctions(int id)
+		{
+			using var db = GetDBConnection();
+			string query = """
+				SELECT a.*, i.*, b.* 
+				FROM Auction a
+				JOIN AuctionItem i ON a.Id = i.AuctionId
+				JOIN Bid b ON b.AuctionId = a.Id
+				WHERE b.UserId = @UserId
+			""";
+			var uniqueAuctionDict = new Dictionary<int, Auction>();
+
+			db.Query<Auction, AuctionItem, Bid, Auction>(query,
+				(auction, item, bid) =>
+				{
+					if (!uniqueAuctionDict.TryGetValue(auction.Id, out var currentAuction))
+					{
+						currentAuction = auction;
+						currentAuction.Item = item;
+						uniqueAuctionDict.Add(currentAuction.Id, currentAuction);
+					}
+					return currentAuction;
+				}
+				, new { UserId = id },
+				splitOn: "AuctionId, Id");
+
+			return [.. uniqueAuctionDict.Values];
+		}
 	}
 }
