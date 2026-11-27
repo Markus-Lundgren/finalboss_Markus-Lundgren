@@ -1,6 +1,7 @@
 namespace Auction.Core;
 
 using Dapper;
+using BCrypt.Net;
 
 public static partial class Data
 {
@@ -11,6 +12,31 @@ public static partial class Data
 			using var db = GetDBConnection();
 			string query = "SELECT * FROM User";
 			return [.. db.Query<User>(query)];
+		}
+
+		public static Response Create(User user)
+		{
+			using var db = GetDBConnection();
+
+			string query = """
+				INSERT INTO User(Username, Email, Password, CreatedAt, IsBarred, IsDeleted, FName, LName, Adress, SSN)
+				VALUES(@Username, @Email, @Password, @CreatedAt, False, False, @FName, @LName, @Adress, @SSN)
+			""";
+
+			int affectedRows = db.Execute(query,
+			new
+			{
+				user.Username,
+				user.Email,
+				Password = BCrypt.HashPassword(user.Password),
+				CreatedAt = DateTime.Now,
+				user.FName,
+				user.LName,
+				user.Adress,
+				user.SSN
+			});
+
+			return new(0, null);
 		}
 	}
 }
