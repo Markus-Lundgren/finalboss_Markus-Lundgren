@@ -114,5 +114,23 @@ public static partial class Data
 
 			return new(0, null);
 		}
+
+		public static Auction[] GetAllCreatedAuctionsForUser(int id)
+		{
+			using var db = GetDBConnection();
+			string query = """
+				SELECT a.*, i.* 
+				FROM Auction a
+				JOIN AuctionItem i ON a.Id = i.AuctionId
+				WHERE a.SellerId = @SellerId
+			""";
+			return [.. db.Query<Auction, AuctionItem, Auction>(query,
+			(auction, item) =>
+			{
+				auction.Item = item;
+				return auction;
+			}
+			, new { SellerId = id }, splitOn: "AuctionId")];
+		}
 	}
 }
