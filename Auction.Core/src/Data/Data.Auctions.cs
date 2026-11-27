@@ -45,5 +45,12 @@ public static partial class Data
 			new { Id = id },
 			splitOn: "AuctionId").FirstOrDefault();
 		}
+
+		public static void Create(int userId, DateTime? endDate)
+		{
+			using var db = GetDBConnection();
+			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW, NOW, @EndDate)";
+			db.Execute(query, new { UserID = userId, EndDate = endDate });
+		}
 	}
 }
