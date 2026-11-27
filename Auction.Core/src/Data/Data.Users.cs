@@ -61,6 +61,7 @@ public static partial class Data
 			return new(0, null);
 		}
 
+		//Try to login
 		public static (User?, Response) Login(string email, string password)
 		{
 			using var db = GetDBConnection();
@@ -70,7 +71,7 @@ public static partial class Data
 			if (user is null || user.IsDeleted)
 				return (null, new(1, $"No user found with email: {email}"));
 
-			if (BCrypt.Verify(password, user.Password))
+			if (!BCrypt.Verify(password, user.Password))
 				return (null, new(1, $"Wrong password!"));
 
 			if (user.IsSuspended)
