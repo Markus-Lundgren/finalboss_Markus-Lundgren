@@ -32,12 +32,18 @@ public static partial class Data
 			using var db = GetDBConnection();
 			string query = """
 				SELECT a.*, i.* 
-				FROM Auction
+				FROM Auction a
 				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
 				WHERE a.Id = @Id
 			""";
 
-			return db.QueryFirstOrDefault(query, new { Id = id });
+			return db.Query<Auction, AuctionItem, Auction>(query, (auction, item) =>
+			{
+				auction.Item = item;
+				return auction;
+			},
+			new { Id = id },
+			splitOn: "AuctionId").FirstOrDefault();
 		}
 	}
 }
