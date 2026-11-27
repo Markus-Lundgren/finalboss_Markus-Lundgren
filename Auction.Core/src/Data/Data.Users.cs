@@ -25,8 +25,8 @@ public static partial class Data
 			using var db = GetDBConnection();
 
 			string query = """
-				INSERT INTO User(Username, Email, Password, CreatedAt, IsBarred, IsDeleted, FName, LName, Adress, SSN)
-				VALUES(@Username, @Email, @Password, @CreatedAt, False, False, @FName, @LName, @Adress, @SSN)
+				INSERT INTO User(Username, Email, Password, CreatedAt, IsSuspended, IsDeleted, Adress, SSN)
+				VALUES(@Username, @Email, @Password, @CreatedAt, False, False, @Adress, @SSN)
 			""";
 
 			try
@@ -38,8 +38,6 @@ public static partial class Data
 					user.Email,
 					Password = BCrypt.HashPassword(user.Password),
 					CreatedAt = DateTime.Now,
-					user.FName,
-					user.LName,
 					user.Adress,
 					user.SSN
 				});
@@ -99,7 +97,7 @@ public static partial class Data
 
 			return new(0, null);
 		}
-		///<summary>Suspend a user with ID</summary>
+		///<summary>Suspend a user with ID, to be used in admin panel</summary>
 		public static Response Suspend(int id)
 		{
 			using var db = GetDBConnection();
