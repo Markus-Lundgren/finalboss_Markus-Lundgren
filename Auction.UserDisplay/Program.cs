@@ -6,6 +6,12 @@ class Program
 	static void Main(string[] args)
 	{
 		Console.WriteLine("====Auction menu====");
+		Thread firstThread = new Thread(Login);
+		Thread secondThread = new Thread(MainMenu.Show);
+
+		secondThread.Start();
+		firstThread.Start();
+
 	}
 
 	static void CreateUser()
