@@ -19,6 +19,18 @@ public static partial class Data
 			return [.. db.Query<User>(query)];
 		}
 
+		/// <summary>
+		/// Fetch specific user by id
+		/// </summary>
+		/// <param name="id"></param>
+		/// <returns></returns>
+		public static User? GetById(int id)
+		{
+			using var db = GetDBConnection();
+			string query = "SELECT * FROM User WHERE Id = @Id";
+			return db.QueryFirstOrDefault<User>(query, new { Id = id });
+		}
+
 		/// <summary>Create a user if there is not already an existing one with the same Username, Email or SSN<br/>
 		/// If there exists a conflict don't add.
 		/// </summary>
