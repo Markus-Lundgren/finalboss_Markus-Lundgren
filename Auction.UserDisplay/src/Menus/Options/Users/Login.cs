@@ -4,6 +4,7 @@ using Auction.Core;
 public class Login : IMenuOption
 {
 	public string Description => "Sign in";
+	public User? ActiveUser;
 
 	public void Execute()
 	{
@@ -20,6 +21,9 @@ public class Login : IMenuOption
 			return;
 		}
 		if (user is not null)
+		{
 			Console.WriteLine(user.Username);
+			ActiveUser = user;
+		}
 	}
 }

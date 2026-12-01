@@ -4,7 +4,7 @@ using Auction.Core;
 public class CreateUser : IMenuOption
 {
 	public string Description => "Create account";
-
+	public User? ActiveUser;
 	public void Execute()
 	{
 		Console.WriteLine("===Create an account===");
@@ -63,6 +63,8 @@ public class CreateUser : IMenuOption
 		{
 			Console.WriteLine(r.Message);
 		}
+
+
 	}
 
 	bool Validate(string password)
