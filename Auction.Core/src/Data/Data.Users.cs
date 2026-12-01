@@ -8,6 +8,10 @@ public static partial class Data
 {
 	public static class Users
 	{
+		/// <summary>
+		/// Fetch all Users
+		/// </summary>
+		/// <returns></returns>
 		public static User[] GetAll()
 		{
 			using var db = GetDBConnection();
@@ -65,8 +69,13 @@ public static partial class Data
 			return new(0, null);
 		}
 
-		//Try to login
-		public static (User?, Response) Login(string email, string password)
+		/// <summary>
+		/// Try login user
+		/// </summary>
+		/// <param name="email"></param>
+		/// <param name="password"></param>
+		/// <returns></returns>
+		public static Response Login(string email, string password, out User? user)
 		{
 			using var db = GetDBConnection();
 			string query = "SELECT * FROM User WHERE Email = @Email";
@@ -119,6 +128,12 @@ public static partial class Data
 			return new(0, null);
 		}
 
+		/// <summary>
+		/// Fetch all auctions a user has created
+		/// </summary>
+		/// <param name="id"></param>
+		/// <param name="published">Optional for filtering published auctions</param>
+		/// <returns></returns>
 		public static Auction[] GetAllCreatedAuctionsForUser(int id, bool published = true)
 		{
 			using var db = GetDBConnection();
@@ -138,6 +153,11 @@ public static partial class Data
 			, new { SellerId = id }, splitOn: "AuctionId")];
 		}
 
+		/// <summary>
+		/// Fetch all auctions a user has participated in
+		/// </summary>
+		/// <param name="id"></param>
+		/// <returns>Array of all auctions</returns>
 		public static Auction[] GetAllParticipatedAuctions(int id)
 		{
 			using var db = GetDBConnection();
