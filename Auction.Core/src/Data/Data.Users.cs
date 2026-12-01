@@ -30,12 +30,15 @@ public static partial class Data
 
 			string query = """
 				INSERT INTO User(Username, Email, Password, CreatedAt, IsSuspended, IsDeleted, Adress, SSN)
-				VALUES(@Username, @Email, @Password, @CreatedAt, False, False, @Adress, @SSN)
+				VALUES(@Username, @Email, @Password, @CreatedAt, FALSE, FALSE, @Adress, @SSN)
+				RETURNING Id
 			""";
+
+			int id = 0;
 
 			try
 			{
-				db.Execute(query,
+				id = db.ExecuteScalar<int>(query,
 				new
 				{
 					user.Username,
@@ -45,6 +48,7 @@ public static partial class Data
 					user.Adress,
 					user.SSN
 				});
+				return new(0, id.ToString());
 			}
 			// https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062
 			// Duplicate entry for key
@@ -61,12 +65,12 @@ public static partial class Data
 				if (u.Any(u => u.Username == user.Username && !u.IsDeleted))
 					return new(1, $"{user.Username} is already used.");
 				if (u.Any(u => u.Email == user.Email && !u.IsDeleted))
-					return new(1, $"{user.Email} is alread registered to another account.");
+					return new(1, $"{user.Email} is already registered to another account.");
 				if (u.Any(u => u.SSN == user.SSN && !u.IsDeleted))
 					return new(1, $"There is already an account registered for this person.");
+				// To satisfy return conditions
+				return new(1, "A conflicting account already exists");
 			}
-
-			return new(0, null);
 		}
 
 		/// <summary>
