@@ -60,7 +60,7 @@ public class CreateUser : IMenuOption
 		Response r = Data.Users.Create(u);
 
 		if (r.Code == 1)
-			Console.WriteLine(r.Message);
+			Helper.ReadAndPause(r.Message);
 
 		ActiveUser = Data.Users.GetById(int.Parse(r.Message));
 	}
