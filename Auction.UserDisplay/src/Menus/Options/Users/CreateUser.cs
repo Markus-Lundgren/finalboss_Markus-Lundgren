@@ -33,4 +33,39 @@ public class CreateUser : IMenuOption
 			Console.WriteLine(r.Message);
 		}
 	}
+
+	bool Validate(string password)
+	{
+		if (string.IsNullOrWhiteSpace(password))
+		{
+			Console.WriteLine("Password can't be empty");
+			return false;
+		}
+		if (password.Length < 8)
+		{
+			Console.WriteLine("Password must be longer than 8 characters");
+			return false;
+		}
+		if (!password.Any(char.IsDigit))
+		{
+			Console.WriteLine("Password must contain at least one number");
+			return false;
+		}
+		if (!password.Any(char.IsLetter))
+		{
+			Console.WriteLine("Password must contain at least one letter");
+			return false;
+		}
+		if (!password.Any(char.IsUpper))
+		{
+			Console.WriteLine("Password must contain at least one upper case letter");
+			return false;
+		}
+		if (!password.Any(char.IsLower))
+		{
+			Console.WriteLine("Password must contain at least one lower case letter");
+			return false;
+		}
+		return true;
+	}
 }
