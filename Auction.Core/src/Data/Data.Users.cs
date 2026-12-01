@@ -42,6 +42,10 @@ public static partial class Data
 					user.SSN
 				});
 			}
+			// https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062
+			// Duplicate entry for key
+			// This will check if a user exists, if unique values are tied to deleted users, let them use those values
+			// Mostly an error check because when deleting a user all unique values should be set to null
 			catch (MySqlException e) when (e.Number == 1062)
 			{
 				//Two queries in one method...
