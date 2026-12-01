@@ -42,16 +42,14 @@ class Program
 		Console.Write("Enter password: ");
 		string password = Console.ReadLine()!;
 
-		(User?, Response) userResponse = Data.Users.Login(email, password);
+		Response response = Data.Users.Login(email, password, out User? user);
 
-		User? u = userResponse.Item1;
-		Response r = userResponse.Item2;
-
-		if (userResponse.Item2.Code == 1)
+		if (response.Code == 1)
 		{
-			Console.WriteLine(userResponse.Item2.Message);
+			Console.WriteLine(response.Message);
 			return;
 		}
-		Console.WriteLine(u.Username);
+		if (user is not null)
+			Console.WriteLine(user.Username);
 	}
 }

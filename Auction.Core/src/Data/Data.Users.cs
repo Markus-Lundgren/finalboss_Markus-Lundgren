@@ -79,18 +79,18 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 			string query = "SELECT * FROM User WHERE Email = @Email";
-			User? user = db.QueryFirstOrDefault<User>(query, new { Email = email });
+			user = db.QueryFirstOrDefault<User>(query, new { Email = email });
 
 			if (user is null || user.IsDeleted)
-				return (null, new(1, $"No user found with email: {email}"));
+				return new(1, $"No user found with email: {email}");
 
 			if (!BCrypt.Verify(password, user.Password))
-				return (null, new(1, $"Wrong password!"));
+				return new(1, $"Wrong password!");
 
 			if (user.IsSuspended)
-				return (null, new(1, $"{user.Username} | Your account is suspended."));
+				return new(1, $"{user.Username} | Your account is suspended.");
 
-			return (user, new(0, null));
+			return new(0, null);
 		}
 		///<summary>Delete a user (soft). </summary>
 		public static Response Delete(User user)
