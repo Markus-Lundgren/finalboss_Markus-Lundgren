@@ -35,11 +35,7 @@ public class CreateUser : IMenuOption
 		do
 		{
 			Console.Write("Enter SSN: ");
-			ssn = Console.ReadLine()!;
-			if (ssn.Contains('-'))
-			{
-				ssn = string.Join("", ssn.Split('-'));
-			}
+			ssn = (Console.ReadLine() ?? string.Empty).Replace("-", string.Empty).Trim();
 		}
 		while (ssn.Length != 12 || !ssn.All(char.IsDigit));
 
