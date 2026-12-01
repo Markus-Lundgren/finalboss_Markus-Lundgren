@@ -5,7 +5,8 @@ class Program
 {
 	static void Main(string[] args)
 	{
-		Thread firstThread = new Thread(EnterMenu.Show);
+		EnterMenu entry = new();
+		Thread firstThread = new Thread(entry.Show);
 
 		firstThread.Start();
 	}

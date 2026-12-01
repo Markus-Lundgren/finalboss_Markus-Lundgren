@@ -12,7 +12,7 @@ public class EnterMenu : IMenu
 
 	public static User? ActiveUser { get; private set; }
 
-	public static void Show()
+	public void Show()
 	{
 		while (true)
 		{
