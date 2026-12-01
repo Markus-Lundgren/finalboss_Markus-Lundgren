@@ -2,7 +2,7 @@ using Auction.Core;
 
 namespace Auction.UserDisplay;
 
-public class MainMenu : IMenu
+public class EnterMenu : IMenu
 {
 	private static readonly Dictionary<string, IMenuOption> _options = new()
 	{
