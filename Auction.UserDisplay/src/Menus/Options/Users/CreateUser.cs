@@ -3,8 +3,6 @@ namespace Auction.UserDisplay;
 using Auction.Core;
 public class CreateUser : IMenuOption
 {
-	public string Key => "2";
-
 	public string Description => "Create account";
 
 	public void Execute()
