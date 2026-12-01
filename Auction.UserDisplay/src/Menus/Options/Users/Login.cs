@@ -17,7 +17,7 @@ public class Login : IMenuOption
 
 		if (response.Code == 1)
 		{
-			Console.WriteLine(response.Message);
+			Helper.ReadAndPause(response.Message);
 			return;
 		}
 		if (user is not null)
