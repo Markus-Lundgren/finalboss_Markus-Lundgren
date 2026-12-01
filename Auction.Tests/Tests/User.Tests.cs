@@ -46,4 +46,21 @@ public class UserTests
 
 		Assert.Equal("", userResponse.Message);
 	}
+
+
+	[Fact]
+	public void TryCreateAccount_EmailAlreadyExistError()
+	{
+		User u = new()
+		{
+			Username = "user",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1234"
+		};
+
+		Response r = Data.Users.Create(u);
+
+		Assert.Equal($"{u.Email} is already registered to another account.", r.Message);
+	}
 }
