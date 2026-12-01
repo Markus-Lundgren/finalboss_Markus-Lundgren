@@ -8,9 +8,9 @@ public class UserTests
 		string email = "unregistered mail";
 		string password = "wrong password";
 
-		(User?, Response) userResponse = Data.Users.Login(email, password);
+		Response userResponse = Data.Users.Login(email, password, out var user);
 
-		Assert.Equal($"No user found with email: {email}", userResponse.Item2.Message);
+		Assert.Equal($"No user found with email: {email}", userResponse.Message);
 	}
 
 	[Fact]
@@ -19,9 +19,9 @@ public class UserTests
 		string email = "test@mail.com";
 		string password = "wrong password";
 
-		(User?, Response) userResponse = Data.Users.Login(email, password);
+		Response userResponse = Data.Users.Login(email, password, out var user);
 
-		Assert.Equal($"Wrong password!", userResponse.Item2.Message);
+		Assert.Equal($"Wrong password!", userResponse.Message);
 	}
 
 	[Fact]
@@ -30,7 +30,7 @@ public class UserTests
 		string email = "suspended@mail.com";
 		string password = "suspended";
 
-		Response r = Data.Users.Login(email, password).Item2;
+		Response r = Data.Users.Login(email, password, out var user);
 
 		Assert.Equal($"Suspended | Your account is suspended.", r.Message);
 
@@ -42,8 +42,8 @@ public class UserTests
 		string email = "test@mail.com";
 		string password = "test";
 
-		(User?, Response) userResponse = Data.Users.Login(email, password);
+		Response userResponse = Data.Users.Login(email, password, out var user);
 
-		Assert.Equal("", userResponse.Item2.Message);
+		Assert.Equal("", userResponse.Message);
 	}
 }
