@@ -5,29 +5,66 @@ public class CreateUser : IMenuOption
 {
 	public string Key => "2";
 
-	public string Description => "Create an account";
+	public string Description => "Create account";
 
 	public void Execute()
 	{
-		Console.WriteLine("Test add user");
-
+		Console.WriteLine("===Create an account===");
 		User u = new();
-		Console.Write("Enter username: ");
-		u.Username = Console.ReadLine()!;
 
-		Console.Write("Enter email: ");
-		u.Email = Console.ReadLine()!;
+		string username;
+		string mail;
+		string ssn;
+		string password;
+		string adress;
 
-		Console.Write("Enter SSN: ");
-		u.SSN = Console.ReadLine()!;
+		do
+		{
+			Console.Write("Enter username: ");
+			username = Console.ReadLine()!;
+		}
+		while (string.IsNullOrEmpty(username));
 
-		Console.Write("Enter adress: ");
-		u.Adress = Console.ReadLine()!;
+		do
+		{
+			Console.Write("\nEnter email: ");
+			mail = Console.ReadLine()!;
+		}
+		while (string.IsNullOrWhiteSpace(mail) || !mail.Contains('@'));
 
-		Console.Write("Enter password: ");
-		u.Password = Console.ReadLine()!;
+		do
+		{
+			Console.Write("Enter SSN: ");
+			ssn = Console.ReadLine()!;
+			if (ssn.Contains('-'))
+			{
+				ssn = string.Join("", ssn.Split('-'));
+			}
+		}
+		while (ssn.Length != 12 || !ssn.All(char.IsDigit));
+
+		do
+		{
+			Console.Write("Enter adress: ");
+			adress = Console.ReadLine()!;
+		}
+		while (string.IsNullOrWhiteSpace(adress));
+
+		do
+		{
+			Console.Write("Enter password: ");
+			password = Console.ReadLine()!;
+		}
+		while (!Validate(password));
+
+		u.Username = username;
+		u.Email = mail;
+		u.SSN = ssn;
+		u.Adress = adress;
+		u.Password = password;
 
 		Response r = Data.Users.Create(u);
+
 		if (r.Code == 1)
 		{
 			Console.WriteLine(r.Message);
