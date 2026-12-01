@@ -60,11 +60,9 @@ public class CreateUser : IMenuOption
 		Response r = Data.Users.Create(u);
 
 		if (r.Code == 1)
-		{
 			Console.WriteLine(r.Message);
-		}
 
-
+		ActiveUser = Data.Users.GetById(int.Parse(r.Message));
 	}
 
 	bool Validate(string password)
