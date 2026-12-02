@@ -10,8 +10,24 @@ public class View : IMenuOption
 	{
 		if (EnterMenu.ActiveUser is null)
 		{
-			Console.WriteLine("Somehting went wrong! No user is signed in");
+			Console.WriteLine("Something went wrong! No user is signed in");
 			return;
+		}
+		Auction[] auctions = Data.Auctions.GetAll();
+
+		if (auctions.Length > 1 && auctions.All(a => a.StatusId == 2))
+		{
+			foreach (Auction a in auctions)
+			{
+				if ((Status)a.StatusId == Status.Ongoing)
+				{
+					Console.WriteLine(a.Card());
+				}
+			}
+		}
+		else
+		{
+			Helper.ReadAndPause("There are no ongoing auctions!");
 		}
 	}
 }
