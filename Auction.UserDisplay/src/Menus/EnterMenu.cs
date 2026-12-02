@@ -14,7 +14,8 @@ public class EnterMenu : IMenu
 
 	public void Show()
 	{
-		while (true)
+		bool looping = true;
+		while (looping)
 		{
 			Console.Clear();
 			Console.WriteLine("====Welcome to Markus Auction====\n");
@@ -40,7 +41,10 @@ public class EnterMenu : IMenu
 					}
 					login.Execute();
 					if (login is Login loginOption && loginOption.ActiveUser is not null)
+					{
 						ActiveUser = loginOption.ActiveUser;
+						looping = false;
+					}
 					break;
 
 				case ConsoleKey.D2:
@@ -53,7 +57,10 @@ public class EnterMenu : IMenu
 					}
 					create.Execute();
 					if (create is CreateUser createUser && createUser.ActiveUser is not null)
+					{
 						ActiveUser = createUser.ActiveUser;
+						looping = false;
+					}
 					break;
 				case ConsoleKey.E:
 					Environment.Exit(0);
@@ -63,5 +70,7 @@ public class EnterMenu : IMenu
 					break;
 			}
 		}
+		MainMenu main = new(ActiveUser);
+		main.Show();
 	}
 }
