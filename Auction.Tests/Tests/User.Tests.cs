@@ -1,4 +1,5 @@
 using Auction.Core;
+using Auction.Tests;
 
 public class UserTests
 {
@@ -8,7 +9,20 @@ public class UserTests
 		string email = "unregistered mail";
 		string password = "wrong password";
 
-		Response userResponse = Data.Users.Login(email, password, out var user);
+		IUserData userData = new FakeUserAdapter();
+
+		userData.Create(new User
+		{
+			Username = "test",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1234",
+			IsSuspended = false,
+			IsDeleted = false,
+			Adress = "Test"
+		});
+
+		Response userResponse = userData.Login(email, password, out var user);
 
 		Assert.Equal($"No user found with email: {email}", userResponse.Message);
 	}
@@ -18,8 +32,19 @@ public class UserTests
 	{
 		string email = "test@mail.com";
 		string password = "wrong password";
+		IUserData userData = new FakeUserAdapter();
+		userData.Create(new User
+		{
+			Username = "test",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1234",
+			IsSuspended = false,
+			IsDeleted = false,
+			Adress = "Test"
+		});
 
-		Response userResponse = Data.Users.Login(email, password, out var user);
+		Response userResponse = userData.Login(email, password, out var user);
 
 		Assert.Equal($"Wrong password!", userResponse.Message);
 	}
@@ -30,9 +55,25 @@ public class UserTests
 		string email = "suspended@mail.com";
 		string password = "suspended";
 
-		Response r = Data.Users.Login(email, password, out var user);
+		User u = new User
+		{
+			Username = "Suspended",
+			Email = "suspended@mail.com",
+			Password = "suspended",
+			SSN = "test1234",
+			IsSuspended = true,
+			IsDeleted = false,
+			Adress = "Test"
+		};
 
-		Assert.Equal($"Suspended | Your account is suspended.", r.Message);
+		IUserData userData = new FakeUserAdapter();
+		userData.Create(u);
+
+		userData.Suspend(1);
+
+		Response r = userData.Login(email, password, out var user);
+
+		Assert.Equal($"{u.Username} | Your account is suspended.", r.Message);
 
 	}
 
@@ -42,7 +83,19 @@ public class UserTests
 		string email = "test@mail.com";
 		string password = "test";
 
-		Response userResponse = Data.Users.Login(email, password, out var user);
+		IUserData userData = new FakeUserAdapter();
+		userData.Create(new User
+		{
+			Username = "test",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1234",
+			IsSuspended = false,
+			IsDeleted = false,
+			Adress = "Test"
+		});
+
+		Response userResponse = userData.Login(email, password, out var user);
 
 		Assert.Equal("", userResponse.Message);
 	}
@@ -59,7 +112,29 @@ public class UserTests
 			SSN = "test1234"
 		};
 
-		Response r = Data.Users.Create(u);
+		IUserData userData = new FakeUserAdapter();
+
+		Response r1 = userData.Create(new User
+		{
+			Username = "test",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1234",
+			IsSuspended = false,
+			IsDeleted = false,
+			Adress = "Test"
+		});
+
+		Response r = userData.Create(new User
+		{
+			Username = "test2",
+			Email = "test@mail.com",
+			Password = "test",
+			SSN = "test1244",
+			IsSuspended = false,
+			IsDeleted = false,
+			Adress = "Test"
+		});
 
 		Assert.Equal($"{u.Email} is already registered to another account.", r.Message);
 	}
