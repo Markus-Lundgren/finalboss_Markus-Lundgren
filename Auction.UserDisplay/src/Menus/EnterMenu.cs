@@ -4,7 +4,7 @@ namespace Auction.UserDisplay;
 
 public class EnterMenu : IMenu
 {
-	private static readonly Dictionary<string, IMenuOption> _options = new()
+	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new Login(),
 		["2"] = new CreateUser()
