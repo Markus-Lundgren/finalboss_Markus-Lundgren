@@ -4,9 +4,13 @@ using System.Text;
 using Auction.Core;
 public class Login : IMenuOption
 {
+	private readonly IUserData _userData;
 	public string Description => "Sign in";
 	public User? ActiveUser;
 
+	public Login(IUserData userData) => _userData = userData;
+
+	public Login() : this(new UserDataAdapter()) { }
 	public void Execute()
 	{
 		Console.Write("Enter email: ");
