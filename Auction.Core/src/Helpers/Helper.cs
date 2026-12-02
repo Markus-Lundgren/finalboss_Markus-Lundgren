@@ -1,3 +1,5 @@
+using System.Globalization;
+
 public static class Helper
 {
 	public static void ReadAndPause(string message)
@@ -29,5 +31,23 @@ public static class Helper
 		Console.SetCursorPosition(0, Console.CursorTop);
 		return output;
 	}
+
+	public static decimal ValidateDecimalInput(string message)
+	{
+		decimal output;
+		int top = Console.CursorTop;
+
+		do
+		{
+			Console.SetCursorPosition(0, top);
+			Console.Write(new string(' ', Console.BufferWidth - 1));
+
+			Console.SetCursorPosition(0, top);
+			Console.Write(message);
+		}
+		while (!decimal.TryParse(Console.ReadLine(), CultureInfo.InvariantCulture, out output));
+
+		Console.SetCursorPosition(0, Console.CursorTop);
+		return output;
 	}
 }
