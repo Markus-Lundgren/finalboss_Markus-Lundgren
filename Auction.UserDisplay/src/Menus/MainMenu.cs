@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class MainMenu : IMenu
 {
-	private static readonly Dictionary<string, IMenuOption> _options = new()
+	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new View()
 	};
