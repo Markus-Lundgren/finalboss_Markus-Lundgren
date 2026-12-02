@@ -6,7 +6,7 @@ public class MainMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new View()
+		["2"] = new View()
 	};
 	public void Show()
 	{
@@ -15,6 +15,7 @@ public class MainMenu : IMenu
 			Console.Clear();
 			Console.WriteLine("====Main menu====\n");
 			Console.Write($"{(EnterMenu.ActiveUser is not null ? $"\n{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
+			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
 			{
 				Console.WriteLine($"{option.Key}. {option.Value.Description}");
@@ -26,14 +27,8 @@ public class MainMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? view);
-					if (view is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					view.Execute();
+					AuctionMenu auction = new();
+					auction.Show();
 					break;
 
 				case ConsoleKey.D2:
