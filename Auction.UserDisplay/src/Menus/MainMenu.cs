@@ -8,8 +8,6 @@ public class MainMenu : IMenu
 	{
 		["1"] = new View()
 	};
-	public User? ActiveUser;
-	public MainMenu(User? user) => ActiveUser = user;
 	public void Show()
 	{
 		Console.Clear();
