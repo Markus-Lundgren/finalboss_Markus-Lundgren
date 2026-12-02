@@ -10,7 +10,7 @@ public class EnterMenu : IMenu
 		["2"] = new CreateUser()
 	};
 
-	public static User? ActiveUser { get; private set; }
+	public static User? ActiveUser { get; set; }
 
 	public void Show()
 	{
