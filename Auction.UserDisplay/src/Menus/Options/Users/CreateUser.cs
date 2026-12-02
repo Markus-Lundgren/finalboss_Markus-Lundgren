@@ -4,7 +4,6 @@ using Auction.Core;
 public class CreateUser : IMenuOption
 {
 	public string Description => "Create account";
-	public User? ActiveUser;
 	public void Execute()
 	{
 		Console.WriteLine("===Create an account===");
