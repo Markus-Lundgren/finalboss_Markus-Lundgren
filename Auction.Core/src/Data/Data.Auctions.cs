@@ -10,21 +10,23 @@ public static partial class Data
 		/// Get all auctions
 		/// </summary>
 		/// <returns>Auction array</returns>
-		public static Auction[] GetAll()
+		public static Auction[] GetAll(bool published = true)
 		{
 			using var db = GetDBConnection();
-			string query = """
-				SELECT a.*, i.* 
+			string query = $"""
+				SELECT a.*, i.*, u.*
 				FROM Auction a
-				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
+				{(published ? "JOIN" : "LEFT JOIN")} AuctionItem i ON i.AuctionId = a.Id
+				JOIN User u ON a.SellerId = u.Id
 			""";
 
-			return [.. db.Query<Auction, AuctionItem, Auction>(query, (auction, item) =>
+			return [.. db.Query<Auction, AuctionItem, User, Auction>(query, (auction, item, user) =>
 			{
 				if(item is not null)
 					auction.Item = item;
+				auction.User = user;
 				return auction;
-			}, splitOn: "AuctionId")];
+			}, splitOn: "AuctionId,Id")];
 		}
 
 		public static Auction? GetByAuctionId(int id)
