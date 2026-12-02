@@ -4,6 +4,7 @@ public static class Helper
 	{
 		Console.WriteLine($"\n{message}");
 		Console.WriteLine("===Press any key to continue===");
-		Console.ReadKey();
+		Console.ReadKey(intercept: true);
+	}
 	}
 }
