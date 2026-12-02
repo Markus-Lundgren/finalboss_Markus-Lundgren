@@ -60,9 +60,14 @@ public class CreateUser : IMenuOption
 		Response r = Data.Users.Create(u);
 
 		if (r.Code == 1)
+		{
 			Helper.ReadAndPause(r.Message);
+			return;
+		}
 
-		ActiveUser = Data.Users.GetById(int.Parse(r.Message));
+		EnterMenu.ActiveUser = Data.Users.GetById(int.Parse(r.Message));
+		MainMenu main = new();
+		main.Show();
 	}
 
 	bool Validate(string password)

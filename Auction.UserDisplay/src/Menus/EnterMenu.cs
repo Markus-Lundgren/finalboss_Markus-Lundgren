@@ -39,12 +39,6 @@ public class EnterMenu : IMenu
 						break;
 					}
 					login.Execute();
-					if (login is Login loginOption && loginOption.ActiveUser is not null)
-					{
-						ActiveUser = loginOption.ActiveUser;
-						MainMenu main = new();
-						main.Show();
-					}
 					break;
 
 				case ConsoleKey.D2:
@@ -56,12 +50,6 @@ public class EnterMenu : IMenu
 						break;
 					}
 					create.Execute();
-					if (create is CreateUser createUser && createUser.ActiveUser is not null)
-					{
-						ActiveUser = createUser.ActiveUser;
-						MainMenu main = new();
-						main.Show();
-					}
 					break;
 				case ConsoleKey.E:
 					Console.Clear();
