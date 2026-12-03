@@ -38,7 +38,7 @@ public class AddAuctionItem : IMenuOption
 		ConsoleKey key;
 		do
 		{
-			Console.Write("Do you want to add an buy out price? (y/n): ");
+			Console.Write("Do you want to add a buy out price? (y/n): ");
 			key = Console.ReadKey(intercept: true).Key;
 		}
 		while (key != ConsoleKey.Y && key != ConsoleKey.N);
