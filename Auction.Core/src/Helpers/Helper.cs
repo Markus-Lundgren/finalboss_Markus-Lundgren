@@ -32,6 +32,25 @@ public static class Helper
 		return output;
 	}
 
+	public static int ValidateIntInput(string message)
+	{
+		int output;
+		int top = Console.CursorTop;
+
+		do
+		{
+			Console.SetCursorPosition(0, top);
+			Console.Write(new string(' ', Console.BufferWidth - 1));
+
+			Console.SetCursorPosition(0, top);
+			Console.Write(message);
+		}
+		while (!int.TryParse(Console.ReadLine(), CultureInfo.InvariantCulture, out output));
+
+		Console.SetCursorPosition(0, Console.CursorTop);
+		return output;
+	}
+
 	public static decimal ValidateDecimalInput(string message)
 	{
 		decimal output;
