@@ -7,5 +7,5 @@ public class AuctionItem
 	public string Name { get; set; }
 	public string Description { get; set; }
 	public decimal MinimumBid { get; set; }
-	public decimal? BuyNowPrice { get; set; }
+	public decimal? BuyNowPrice { get; set; } = null;
 }
