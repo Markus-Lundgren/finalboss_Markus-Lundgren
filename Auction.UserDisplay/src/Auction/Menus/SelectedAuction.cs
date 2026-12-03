@@ -2,7 +2,7 @@ namespace Auction.UserDisplay;
 
 using Auction.Core;
 
-public class SelectedAuctions : IMenu
+public class SelectedAuction : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
@@ -12,15 +12,15 @@ public class SelectedAuctions : IMenu
 	{
 		if (EnterMenu.ActiveUser is null)
 			return;
-		if (Select.Auction is null)
+		if (SelectUserAuction.Auction is null)
 			return;
 
 		while (true)
 		{
 			Console.Clear();
-			Console.WriteLine($"====Auction: {Select.Auction.Id} | {Select.Auction.Item.Name}====\n");
+			Console.WriteLine($"====Auction: {SelectUserAuction.Auction.Id} | {SelectUserAuction.Auction.Item.Name}====\n");
 
-			Console.WriteLine(Select.Auction.Card());
+			Console.WriteLine(SelectUserAuction.Auction.Card());
 
 			foreach (var option in _options)
 			{
@@ -43,7 +43,7 @@ public class SelectedAuctions : IMenu
 					view.Execute();
 					break;
 				case ConsoleKey.E:
-					Select.Auction = null;
+					SelectUserAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");

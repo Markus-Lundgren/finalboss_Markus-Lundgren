@@ -13,11 +13,11 @@ public class Publish : IMenuOption
 			Console.WriteLine("Something went wrong! No user is signed in");
 			return;
 		}
-		if (Select.Auction is null)
+		if (SelectUserAuction.Auction is null)
 		{
 			Console.WriteLine("Something went wrong! No auction is selected");
 			return;
 		}
-		Data.Auctions.Publish(Select.Auction.Id);
+		Data.Auctions.Publish(SelectUserAuction.Auction.Id);
 	}
 }

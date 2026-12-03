@@ -6,7 +6,7 @@ public class CreatedAuctions : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new Select()
+		["1"] = new SelectUserAuction()
 	};
 
 	public static Auction[] Auctions;

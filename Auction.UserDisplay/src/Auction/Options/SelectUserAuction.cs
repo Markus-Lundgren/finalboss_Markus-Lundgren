@@ -2,7 +2,7 @@ namespace Auction.UserDisplay;
 
 using Auction.Core;
 
-public class Select : IMenuOption
+public class SelectUserAuction : IMenuOption
 {
 	public string Description => "Select auction";
 
@@ -25,7 +25,7 @@ public class Select : IMenuOption
 
 		Auction = Data.Auctions.GetByAuctionId(auctionId);
 
-		SelectedAuctions s = new();
+		SelectedAuction s = new();
 		s.Show();
 	}
 }
