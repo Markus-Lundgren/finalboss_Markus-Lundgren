@@ -78,7 +78,7 @@ public class CreatedAuctions : IMenu
 				case ConsoleKey.E:
 					return;
 				default:
-					Console.WriteLine("Not an option!");
+					Helper.ReadAndPause("Not an option!");
 					break;
 			}
 		}
