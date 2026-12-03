@@ -20,7 +20,7 @@ public class CreateAuction : IMenuOption
 			Console.Write("Enter days to publish: ");
 		}
 		while (!int.TryParse(Console.ReadLine(), out days) && days > 0 && days <= 31);
-		DateTime endDate = DateTime.Today.AddDays(days);
+		DateTime endDate = DateTime.Now.AddDays(days);
 
 		int id = Data.Auctions.Create(EnterMenu.ActiveUser.Id, endDate);
 
