@@ -1,3 +1,3 @@
 # Auktion
 
-[![SQL Visualizer](/main/DB_SCHEMA.png)](/main/DB_SCHEMA.png)
+[![SQL Visualizer](/DB_SCHEMA.png)](/DB_SCHEMA.png)
