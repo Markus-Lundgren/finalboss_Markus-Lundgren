@@ -1,7 +1,5 @@
 namespace Auction.UserDisplay;
 
-using Auction.Core;
-
 public class ViewCreatedAuctions : IMenuOption
 {
 	public string Description => "Show your auctions";
