@@ -24,5 +24,8 @@ public class Select : IMenuOption
 		while (!CreatedAuctions.Auctions.Any(a => a.Id == auctionId));
 
 		Auction = Data.Auctions.GetByAuctionId(auctionId);
+
+		SelectedAuctions s = new();
+		s.Show();
 	}
 }
