@@ -31,7 +31,7 @@ public class Login : IMenuOption
 		}
 	}
 
-	public static string GetPassword(string message = "\nEnter password: ")
+	public static string GetPassword(string message = "Enter password: ")
 	{
 		Console.Write(message);
 		StringBuilder sb = new();
