@@ -26,5 +26,29 @@ public static partial class Data
 				return new(1, "Could not insert auction item into database");
 			return new(0, null);
 		}
+
+		public static Response UpdateDescription(int id, string description)
+		{
+			using var db = GetDBConnection();
+			string query = $"""
+				UPDATE AuctionItem 
+				SET Description = @Description
+				WHERE AuctionId = @Id
+			""";
+			db.Execute(query, new { Description = description });
+			return new(0, null);
+		}
+
+		public static Response UpdateName(int id, string name)
+		{
+			using var db = GetDBConnection();
+			string query = $"""
+				UPDATE AuctionItem 
+				SET Name = @Name
+				WHERE AuctionId = @Id
+			""";
+			db.Execute(query, new { Name = name });
+			return new(0, null);
+		}
 	}
 }

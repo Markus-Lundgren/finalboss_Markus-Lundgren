@@ -1,13 +1,12 @@
 namespace Auction.UserDisplay;
 
-using Auction.Core;
-
 public class AuctionMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new View(),
-		["2"] = new CreateAuction()
+		["2"] = new CreateAuction(),
+		["3"] = new ViewCreatedAuctions()
 	};
 	public void Show()
 	{
@@ -46,6 +45,17 @@ public class AuctionMenu : IMenu
 						break;
 					}
 					create.Execute();
+					break;
+
+				case ConsoleKey.D3:
+				case ConsoleKey.NumPad3:
+					_options.TryGetValue("3", out IMenuOption? userAuctions);
+					if (userAuctions is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+					userAuctions.Execute();
 					break;
 				case ConsoleKey.E:
 					return;
