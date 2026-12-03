@@ -6,6 +6,10 @@ public class AddAuctionItem : IMenuOption
 {
 	public string Description => "Add auction item";
 
+	int _auctionId;
+
+	public AddAuctionItem(int id) => _auctionId = id;
+
 	public void Execute()
 	{
 		AuctionItem item = new()
