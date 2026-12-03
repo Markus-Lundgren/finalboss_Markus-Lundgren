@@ -6,7 +6,8 @@ public class AuctionMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new View()
+		["1"] = new View(),
+		["2"] = new CreateAuction()
 	};
 	public void Show()
 	{
@@ -38,13 +39,13 @@ public class AuctionMenu : IMenu
 
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					_options.TryGetValue("2", out IMenuOption? option);
-					if (option is null)
+					_options.TryGetValue("2", out IMenuOption? create);
+					if (create is null)
 					{
 						Console.WriteLine("Something went wrong");
 						break;
 					}
-					option.Execute();
+					create.Execute();
 					break;
 				case ConsoleKey.E:
 					EnterMenu.ActiveUser = null;
