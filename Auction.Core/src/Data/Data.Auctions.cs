@@ -49,11 +49,11 @@ public static partial class Data
 			splitOn: "AuctionId").FirstOrDefault();
 		}
 
-		public static void Create(int userId, DateTime? endDate)
+		public static int Create(int userId, DateTime? endDate)
 		{
 			using var db = GetDBConnection();
-			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW(), NOW(), @EndDate)";
-			db.Execute(query, new { UserID = userId, EndDate = endDate });
+			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW(), NOW(), @EndDate) RETURNING Id";
+			return db.ExecuteScalar<int>(query, new { UserID = userId, EndDate = endDate });
 		}
 		public static void Publish(int id)
 		{
