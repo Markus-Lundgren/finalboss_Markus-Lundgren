@@ -22,7 +22,7 @@ public class CreateAuction : IMenuOption
 		while (!int.TryParse(Console.ReadLine(), out days) && days > 0 && days <= 31);
 		DateTime endDate = DateTime.Today.AddDays(days);
 
-		Data.Auctions.Create(EnterMenu.ActiveUser.Id, endDate);
+		int id = Data.Auctions.Create(EnterMenu.ActiveUser.Id, endDate);
 
 		ConsoleKey consoleKey;
 		do
@@ -34,7 +34,7 @@ public class CreateAuction : IMenuOption
 
 		if (consoleKey == ConsoleKey.Y)
 		{
-			AddAuctionItem option = new();
+			AddAuctionItem option = new(id);
 			option.Execute();
 		}
 	}
