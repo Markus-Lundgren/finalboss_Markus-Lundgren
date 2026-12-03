@@ -8,6 +8,8 @@ public class CreatedAuctions : IMenu
 	{
 		["1"] = new Select()
 	};
+
+	public static Auction[] Auctions;
 	public void Show()
 	{
 
@@ -19,11 +21,11 @@ public class CreatedAuctions : IMenu
 			if (EnterMenu.ActiveUser is null)
 				return;
 
-			Auction[] auctions = Data.Users.GetAllCreatedAuctionsForUser(EnterMenu.ActiveUser.Id, false);
+			Auctions = Data.Users.GetAllCreatedAuctionsForUser(EnterMenu.ActiveUser.Id, false);
 
-			if (auctions.Length > 0)
+			if (Auctions.Length > 0)
 			{
-				foreach (Auction a in auctions)
+				foreach (Auction a in Auctions)
 				{
 					Console.WriteLine(a.Card());
 				}
