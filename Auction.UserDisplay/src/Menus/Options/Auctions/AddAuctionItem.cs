@@ -15,6 +15,27 @@ public class AddAuctionItem : IMenuOption
 			MinimumBid = Helper.ValidateDecimalInput("Enter minimum price: ")
 		};
 
+		Category[] categories = Data.Categories.GetAll();
+
+		if (categories.Length > 0)
+		{
+			foreach (Category c in categories)
+			{
+				Console.WriteLine($"{c.Id}. {c.Name} {(c.ParentId is not null ? $"Parent Id: {c.ParentId}" : "")}");
+			}
+			int categoryId;
+			do
+			{
+				categoryId = Helper.ValidateIntInput("Enter category id: ");
+			}
+			while (categoryId < 1 || categoryId > categories.Length);
+		}
+		else
+		{
+			Console.WriteLine("No categories exists");
+		}
+
+
 		ConsoleKey key;
 		do
 		{
