@@ -44,6 +44,7 @@ public class MainMenu : IMenu
 					option.Execute();
 					break;
 				case ConsoleKey.E:
+					EnterMenu.ActiveUser = null;
 					return;
 				default:
 					Console.WriteLine("Not an option!");
