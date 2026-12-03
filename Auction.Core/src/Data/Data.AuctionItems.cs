@@ -10,7 +10,7 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 			string query = """
-				INSERT INTO AuctionItem(AuctionId, CategoryId, Name, Description, MiniumBid, BuyNowPrice)
+				INSERT INTO AuctionItem(AuctionId, CategoryId, Name, Description, MinimumBid, BuyNowPrice)
 				VALUES(@AuctionId, @CategoryId, @Name, @Description, @MinimumBid, @BuyNowPrice)
 			""";
 			int rows = db.Execute(query, new
