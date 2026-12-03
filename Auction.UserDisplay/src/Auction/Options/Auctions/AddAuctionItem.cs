@@ -16,7 +16,8 @@ public class AddAuctionItem : IMenuOption
 		{
 			Name = Helper.ValidateStringInput("Enter item name: "),
 			Description = Helper.ValidateStringInput("Write a description about the item: "),
-			MinimumBid = Helper.ValidateDecimalInput("Enter minimum price: ")
+			MinimumBid = Helper.ValidateDecimalInput("Enter minimum price: "),
+			AuctionId = _auctionId
 		};
 
 		Category[] categories = Data.Categories.GetAll();
@@ -33,6 +34,8 @@ public class AddAuctionItem : IMenuOption
 				categoryId = Helper.ValidateIntInput("Enter category id: ");
 			}
 			while (categoryId < 1 || categoryId > categories.Length);
+
+			item.CategoryId = categoryId;
 		}
 		else
 		{

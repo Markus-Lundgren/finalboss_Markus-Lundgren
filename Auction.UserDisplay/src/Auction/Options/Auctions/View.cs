@@ -15,7 +15,7 @@ public class View : IMenuOption
 		}
 		Auction[] auctions = Data.Auctions.GetAll();
 
-		if (auctions.Length > 1 && auctions.All(a => a.StatusId == 2))
+		if (auctions.Length > 0 && auctions.All(a => a.StatusId == 2))
 		{
 			foreach (Auction a in auctions)
 			{

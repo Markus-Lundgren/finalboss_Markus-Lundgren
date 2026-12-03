@@ -12,6 +12,8 @@ public class MainMenu : IMenu
 	{
 		while (true)
 		{
+			if (EnterMenu.ActiveUser is null)
+				return;
 			Console.Clear();
 			Console.WriteLine("====Main menu====\n");
 			Console.Write($"{(EnterMenu.ActiveUser is not null ? $"\n{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
@@ -42,7 +44,6 @@ public class MainMenu : IMenu
 					option.Execute();
 					break;
 				case ConsoleKey.E:
-					EnterMenu.ActiveUser = null;
 					return;
 				default:
 					Console.WriteLine("Not an option!");
