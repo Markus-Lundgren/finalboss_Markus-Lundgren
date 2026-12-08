@@ -14,8 +14,6 @@ public class ViewAuction : IMenu
 	{
 		if (EnterMenu.ActiveUser is null)
 			return;
-		if (SelectUserAuction.Auction is null)
-			return;
 
 		while (true)
 		{
@@ -50,14 +48,14 @@ public class ViewAuction : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? view);
-					if (view is null)
+					_options.TryGetValue("1", out IMenuOption? select);
+					if (select is null)
 					{
 						Console.WriteLine("Something went wrong");
 						break;
 					}
 
-					view.Execute();
+					select.Execute();
 					break;
 				case ConsoleKey.E:
 					SelectUserAuction.Auction = null;
