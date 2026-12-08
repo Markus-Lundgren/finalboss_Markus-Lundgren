@@ -14,41 +14,49 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 			string query = $"""
-				SELECT a.*, i.*, u.*
+				SELECT a.*, i.*, u.*, c.*
 				FROM Auction a
 				{(published ? "JOIN" : "LEFT JOIN")} AuctionItem i ON i.AuctionId = a.Id
 				JOIN User u ON a.SellerId = u.Id
+				JOIN Category c ON c.Id = i.CategoryId
 			""";
 
-			return [.. db.Query<Auction, AuctionItem, User, Auction>(query, (auction, item, user) =>
+			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query, (auction, item, user, category) =>
 			{
 				if(item is not null)
+				{
+					item.Category = category;
 					auction.Item = item;
+				}
 				auction.User = user;
 				return auction;
-			}, splitOn: "AuctionId,Id")];
+			}, splitOn: "AuctionId,Id,Id")];
 		}
 
 		public static Auction? GetByAuctionId(int id)
 		{
 			using var db = GetDBConnection();
 			string query = """
-				SELECT a.*, i.*, u.*
+				SELECT a.*, i.*, u.*, c.*
 				FROM Auction a
 				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
 				JOIN User u ON u.Id = a.SellerId
+				JOIN Category c ON c.Id = i.CategoryId
 				WHERE a.Id = @Id
 			""";
 
-			return db.Query<Auction, AuctionItem, User, Auction>(query, (auction, item, user) =>
+			return db.Query<Auction, AuctionItem, User, Category, Auction>(query, (auction, item, user, category) =>
 			{
 				if (item is not null)
+				{
+					item.Category = category;
 					auction.Item = item;
+				}
 				auction.User = user;
 				return auction;
 			},
 			new { Id = id },
-			splitOn: "AuctionId,Id").FirstOrDefault();
+			splitOn: "AuctionId,Id,Id").FirstOrDefault();
 		}
 
 		public static int Create(int userId)

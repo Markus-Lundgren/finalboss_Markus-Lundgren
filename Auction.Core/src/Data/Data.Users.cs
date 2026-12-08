@@ -154,21 +154,25 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 			string query = $"""
-				SELECT a.*, i.*, u.*
+				SELECT a.*, i.*, u.*, c.*
 				FROM Auction a
 				{(published ? "JOIN" : "LEFT JOIN")} AuctionItem i ON a.Id = i.AuctionId
 				JOIN User u ON u.Id = a.SellerId
+				JOIN Category c ON c.Id = i.CategoryId
 				WHERE a.SellerId = @SellerId
 			""";
-			return [.. db.Query<Auction, AuctionItem, User, Auction>(query,
-				(auction, item, user) =>
+			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query,
+				(auction, item, user, category) =>
 				{
 					if(item is not null)
+					{
+						item.Category = category;
 						auction.Item = item;
+					}
 					auction.User = user;
 					return auction;
 				}
-			, new { SellerId = id }, splitOn: "AuctionId,Id")];
+			, new { SellerId = id }, splitOn: "AuctionId,Id,Id")];
 		}
 
 		/// <summary>
