@@ -18,9 +18,14 @@ public class Publish : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 2 || SelectUserAuction.Auction.StatusId == 3)
+		if (SelectUserAuction.Auction.StatusId == 2)
 		{
 			Helper.ReadAndPause("This auction is already published!");
+			return;
+		}
+		if (SelectUserAuction.Auction.StatusId == 3)
+		{
+			Helper.ReadAndPause("This auction is sold!");
 			return;
 		}
 		if (SelectUserAuction.Auction.Item is null)
