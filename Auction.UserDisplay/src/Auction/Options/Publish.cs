@@ -18,6 +18,11 @@ public class Publish : IMenuOption
 			Console.WriteLine("Something went wrong! No auction is selected");
 			return;
 		}
+		if (SelectUserAuction.Auction.StatusId == 2)
+		{
+			Console.WriteLine("This auction is already published!");
+			return;
+		}
 		Data.Auctions.Publish(SelectUserAuction.Auction.Id);
 	}
 }

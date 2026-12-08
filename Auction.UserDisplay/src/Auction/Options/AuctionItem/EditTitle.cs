@@ -18,6 +18,11 @@ public class EditTitle : IMenuOption
 			Console.WriteLine("Something went wrong! No auction is selected");
 			return;
 		}
+		if (SelectUserAuction.Auction.StatusId == 2)
+		{
+			Console.WriteLine("Can't change the name of a published auction!");
+			return;
+		}
 		if (SelectUserAuction.Auction.Item is null)
 		{
 			Console.WriteLine("No item added for this auction!");
