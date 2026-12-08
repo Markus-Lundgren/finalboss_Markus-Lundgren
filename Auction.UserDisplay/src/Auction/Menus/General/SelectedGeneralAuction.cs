@@ -48,58 +48,18 @@ public class SelectedGeneralAuction : IMenu
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					_options.TryGetValue("2", out IMenuOption? add);
-					if (add is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-					if (add is AddAuctionItem addItem)
-						addItem.Execute(SelectAuction.Auction.Id);
 					break;
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
-					_options.TryGetValue("3", out IMenuOption? name);
-					if (name is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					name.Execute();
 					break;
 				case ConsoleKey.D4:
 				case ConsoleKey.NumPad4:
-					_options.TryGetValue("4", out IMenuOption? desc);
-					if (desc is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					desc.Execute();
 					break;
 				case ConsoleKey.D5:
 				case ConsoleKey.NumPad5:
-					_options.TryGetValue("5", out IMenuOption? minBid);
-					if (minBid is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					minBid.Execute();
 					break;
 				case ConsoleKey.D6:
 				case ConsoleKey.NumPad6:
-					_options.TryGetValue("6", out IMenuOption? remove);
-					if (remove is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					remove.Execute();
 					break;
 				case ConsoleKey.E:
 					SelectAuction.Auction = null;
