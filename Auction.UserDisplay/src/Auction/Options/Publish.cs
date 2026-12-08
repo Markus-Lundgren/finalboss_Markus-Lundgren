@@ -23,6 +23,16 @@ public class Publish : IMenuOption
 			Helper.ReadAndPause("This auction is already published!");
 			return;
 		}
+		int days;
+		do
+		{
+			Console.Write("Enter days to publish: ");
+		}
+		while (!int.TryParse(Console.ReadLine(), out days) && days > 0 && days <= 31);
+		DateTime endDate = DateTime.Now.AddDays(days);
+
+		SelectUserAuction.Auction.CreationDate = DateTime.Now;
+		SelectUserAuction.Auction.EndTime = endDate;
 		Data.Auctions.Publish(SelectUserAuction.Auction.Id);
 	}
 }
