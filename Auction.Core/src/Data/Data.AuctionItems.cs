@@ -35,7 +35,7 @@ public static partial class Data
 				SET Description = @Description
 				WHERE AuctionId = @Id
 			""";
-			db.Execute(query, new { Description = description });
+			db.Execute(query, new { Description = description, Id = id });
 			return new(0, null);
 		}
 
@@ -47,6 +47,7 @@ public static partial class Data
 				SET Name = @Name
 				WHERE AuctionId = @Id
 			""";
+			db.Execute(query, new { Name = name, Id = id });
 			return new(0, null);
 		}
 		public static Response UpdateMinimumPrice(int id, decimal price)
