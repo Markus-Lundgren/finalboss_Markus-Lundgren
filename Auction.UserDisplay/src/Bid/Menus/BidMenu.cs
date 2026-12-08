@@ -8,7 +8,7 @@ public class BidMenu : IMenu
 	// SKYDDA MOT ATT BUDA PÅ SINA EGNA AUKTIONER
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-
+		["1"] = new AddBid()
 	};
 
 	public static List<Bid> Bids;
@@ -38,7 +38,7 @@ public class BidMenu : IMenu
 					User? u = Data.Users.GetById(b.UserId);
 					if (u is not null)
 					{
-						Console.WriteLine($"User: {u.Username} | Amount: {b.Amount}");
+						Console.WriteLine($"User: {u.Username} | Amount: {b.Amount}kr");
 					}
 				}
 			}
