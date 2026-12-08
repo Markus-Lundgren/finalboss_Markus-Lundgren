@@ -25,7 +25,7 @@ public class SelectAuction : IMenuOption
 		}
 		while (Auction is null && Auction.StatusId != 2);
 
-		BidMenu bid = new();
-		bid.Show();
+		SelectedGeneralAuction s = new();
+		s.Show();
 	}
 }
