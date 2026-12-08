@@ -55,11 +55,11 @@ public static partial class Data
 			string query = "INSERT INTO Auction(SellerId, StatusId, CreationDate, LastUpdated, EndTime) VALUES(@UserId, 1, NOW(), NOW(), NULL) RETURNING Id";
 			return db.ExecuteScalar<int>(query, new { UserID = userId });
 		}
-		public static void Publish(int id)
+		public static void Publish(int id, DateTime endTime)
 		{
 			using var db = GetDBConnection();
-			db.Execute("UPDATE Auction SET StatusId = 2, LastUpdated = @LastUpdated WHERE Id = @Id",
-			new { Id = id, LastUpdated = DateTime.Now });
+			db.Execute("UPDATE Auction SET StatusId = 2, LastUpdated = @LastUpdated, EndTime = @EndTime WHERE Id = @Id",
+			new { Id = id, LastUpdated = DateTime.Now, EndTime = endTime });
 		}
 		public static void SetSold(int id)
 		{
