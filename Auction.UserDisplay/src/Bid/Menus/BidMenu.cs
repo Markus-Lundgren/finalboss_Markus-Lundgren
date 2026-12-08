@@ -10,6 +10,8 @@ public class BidMenu : IMenu
 	{
 
 	};
+
+	public static List<Bid> Bids;
 	public void Show()
 	{
 		if (EnterMenu.ActiveUser is null)
@@ -26,12 +28,12 @@ public class BidMenu : IMenu
 
 			Console.WriteLine(auction.Card());
 
-			Bid[] bids = Data.Bids.GetAllForAuction(auction.Id);
-			if (bids.Length == 0)
+			Bids = Data.Bids.GetAllForAuction(auction.Id).ToList();
+			if (Bids.Count == 0)
 				Console.WriteLine("No bids added for this auction!");
 			else
 			{
-				foreach (Bid b in bids)
+				foreach (Bid b in Bids)
 				{
 					User? u = Data.Users.GetById(b.UserId);
 					if (u is not null)
@@ -56,6 +58,11 @@ public class BidMenu : IMenu
 					if (view is null)
 					{
 						Console.WriteLine("Something went wrong");
+						break;
+					}
+					if (SelectAuction.Auction.SellerId == EnterMenu.ActiveUser.Id)
+					{
+						Helper.ReadAndPause("You can't place a bid on your own auction.");
 						break;
 					}
 
