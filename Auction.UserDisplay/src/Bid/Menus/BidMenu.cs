@@ -5,9 +5,10 @@ using Auction.Core;
 public class BidMenu : IMenu
 {
 	// MENY DÄR MAN KAN KOLLA BUDHISTORIK, OCH LÄGGA BUD
+	// SKYDDA MOT ATT BUDA PÅ SINA EGNA AUKTIONER
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new SelectUserAuction()
+
 	};
 	public void Show()
 	{
@@ -46,7 +47,7 @@ public class BidMenu : IMenu
 					view.Execute();
 					break;
 				case ConsoleKey.E:
-					SelectUserAuction.Auction = null;
+					SelectAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");
