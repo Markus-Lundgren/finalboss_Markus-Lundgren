@@ -41,5 +41,6 @@ public class AdminMenu
 		}
 
 		Data.Categories.AddCategory(name, parentId);
+		//Data.Admin.AddCategoryTask(adminId, $"{Admin.Username} | Added category: {name}", int id)
 	}
 }
