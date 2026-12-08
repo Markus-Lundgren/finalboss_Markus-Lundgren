@@ -10,6 +10,12 @@ public class AddBid : IMenuOption
 	{
 		decimal highestBid = BidMenu.Bids.Count == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
 		decimal amount;
+
+		if (BidMenu.Bids?.FirstOrDefault(b => b.Amount == highestBid)?.UserId == EnterMenu.ActiveUser!.Id)
+		{
+			Helper.ReadAndPause("You can't bid twice in a row on the same auction!");
+			return;
+		}
 		while (true)
 		{
 			amount = Helper.ValidateIntInput("Enter amount: ");
