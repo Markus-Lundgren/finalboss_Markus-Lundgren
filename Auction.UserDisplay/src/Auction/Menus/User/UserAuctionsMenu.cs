@@ -2,7 +2,7 @@ namespace Auction.UserDisplay;
 
 using Auction.Core;
 
-public class CreatedAuctions : IMenu
+public class UserAuctionsMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{

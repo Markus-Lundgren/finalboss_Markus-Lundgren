@@ -11,7 +11,7 @@ public class ViewCreatedAuctions : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
-		CreatedAuctions ca = new();
+		UserAuctionsMenu ca = new();
 		ca.Show();
 	}
 }

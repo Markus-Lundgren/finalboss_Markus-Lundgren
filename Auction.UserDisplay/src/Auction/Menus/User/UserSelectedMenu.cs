@@ -2,7 +2,7 @@ namespace Auction.UserDisplay;
 
 using Auction.Core;
 
-public class SelectedAuction : IMenu
+public class UserSelectedMenu : IMenu
 {
 
 	// Add republish for cancelled or removed auctions 

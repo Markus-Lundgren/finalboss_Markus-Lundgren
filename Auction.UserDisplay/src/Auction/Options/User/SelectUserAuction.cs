@@ -21,11 +21,11 @@ public class SelectUserAuction : IMenuOption
 		{
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
 		}
-		while (!CreatedAuctions.Auctions.Any(a => a.Id == auctionId));
+		while (!UserAuctionsMenu.Auctions.Any(a => a.Id == auctionId));
 
 		Auction = Data.Auctions.GetByAuctionId(auctionId);
 
-		SelectedAuction s = new();
+		UserSelectedMenu s = new();
 		s.Show();
 	}
 }
