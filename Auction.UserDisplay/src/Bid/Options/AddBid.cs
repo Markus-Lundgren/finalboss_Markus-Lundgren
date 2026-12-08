@@ -1,0 +1,59 @@
+namespace Auction.UserDisplay;
+
+using Auction.Core;
+
+public class AddBid : IMenuOption
+{
+	public string Description => "Place bid";
+
+	public void Execute()
+	{
+		decimal highestBid = BidMenu.Bids.Count == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
+		decimal amount;
+		while (true)
+		{
+			amount = Helper.ValidateIntInput("Enter amount: ");
+			if (amount < 0)
+			{
+				Helper.ReadAndPause("Amount must be higher than 0");
+				continue;
+			}
+			if (amount < highestBid + GetMinimumBidincrease(highestBid))
+			{
+				Helper.ReadAndPause($"Amount must be at least {GetMinimumBidincrease(highestBid)}kr higher than current highest: {highestBid}kr");
+				continue;
+			}
+			break;
+		}
+
+		Bid bid = new()
+		{
+			Amount = amount,
+			AuctionId = SelectAuction.Auction!.Id,
+			BidDate = DateTime.Now,
+			UserId = EnterMenu.ActiveUser!.Id
+		};
+
+		Response r = Data.Bids.CreateBidForAuction(bid);
+		if (r.Code == 1)
+		{
+			Helper.ReadAndPause(r.Message);
+			return;
+		}
+	}
+
+	static decimal GetMinimumBidincrease(decimal current) => current switch
+	{
+		< 20m => 1m,
+		< 100m => 5m,
+		< 150m => 10m,
+		< 300m => 15m,
+		< 500m => 20m,
+		< 1000m => 25m,
+		< 2500m => 40m,
+		< 3000m => 50m,
+		< 5000m => 100m,
+		< 10000m => 250m,
+		_ => 500m
+	};
+}
