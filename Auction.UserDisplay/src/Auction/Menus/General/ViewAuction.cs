@@ -10,11 +10,10 @@ public class ViewAuction : IMenu
 	};
 	public void Show()
 	{
-		if (EnterMenu.ActiveUser is null)
-			return;
-
 		while (true)
 		{
+			if (EnterMenu.ActiveUser is null)
+				return;
 			Console.Clear();
 			Console.WriteLine($"====All auctions====\n");
 
