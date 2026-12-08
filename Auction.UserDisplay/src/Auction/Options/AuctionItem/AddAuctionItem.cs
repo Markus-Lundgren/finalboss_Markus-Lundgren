@@ -16,6 +16,10 @@ public class AddAuctionItem : IMenuOption
 	}
 	public void Execute()
 	{
+		if (SelectUserAuction.Auction is not null && SelectUserAuction.Auction.Item is not null)
+		{
+			Helper.ReadAndPause("An item is already added for this auction");
+		}
 		AuctionItem item = new()
 		{
 			Name = Helper.ValidateStringInput("Enter item name: "),
