@@ -38,7 +38,7 @@ public static partial class Data
 			}
 			return new(0, null);
 		}
-		public static Bid[]? GetAllForAuction(int id)
+		public static Bid[] GetAllForAuction(int id)
 		{
 			using var db = GetDBConnection();
 
