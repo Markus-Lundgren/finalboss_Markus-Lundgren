@@ -43,9 +43,7 @@ public class Login : IMenuOption
 			ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
 
 			if (keyInfo.Key == ConsoleKey.Enter)
-			{
 				break;
-			}
 
 			if ((keyInfo.Key == ConsoleKey.Backspace || keyInfo.Key == ConsoleKey.Delete) && sb.Length > 0)
 			{
