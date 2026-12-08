@@ -9,7 +9,7 @@ public class SelectedGeneralAuction : IMenu
 	// but it will create a new auction with the same item but new id and new publish data
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-
+		["1"] = new ShowBids()
 	};
 	public void Show()
 	{
@@ -37,14 +37,14 @@ public class SelectedGeneralAuction : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? view);
-					if (view is null)
+					_options.TryGetValue("1", out IMenuOption? show);
+					if (show is null)
 					{
 						Console.WriteLine("Something went wrong");
 						break;
 					}
 
-					view.Execute();
+					show.Execute();
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
