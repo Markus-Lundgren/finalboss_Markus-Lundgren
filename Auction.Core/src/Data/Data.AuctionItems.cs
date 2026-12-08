@@ -47,7 +47,17 @@ public static partial class Data
 				SET Name = @Name
 				WHERE AuctionId = @Id
 			""";
-			db.Execute(query, new { Name = name });
+			return new(0, null);
+		}
+		public static Response UpdateMinimumPrice(int id, decimal price)
+		{
+			using var db = GetDBConnection();
+			string query = $"""
+				UPDATE AuctionItem 
+				SET MinimumBid = @Price
+				WHERE AuctionId = @Id
+			""";
+			db.Execute(query, new { Price = price, Id = id });
 			return new(0, null);
 		}
 	}
