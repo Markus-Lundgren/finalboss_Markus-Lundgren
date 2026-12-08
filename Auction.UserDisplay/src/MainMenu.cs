@@ -6,7 +6,6 @@ public class MainMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["2"] = new View()
 	};
 	public void Show()
 	{
@@ -47,7 +46,6 @@ public class MainMenu : IMenu
 					EnterMenu.ActiveUser = null;
 					return;
 				default:
-					Console.WriteLine("Not an option!");
 					break;
 			}
 		}

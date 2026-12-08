@@ -57,7 +57,6 @@ public class EnterMenu : IMenu
 					Environment.Exit(0);
 					break;
 				default:
-					Console.WriteLine("Not an option!");
 					break;
 			}
 		}
