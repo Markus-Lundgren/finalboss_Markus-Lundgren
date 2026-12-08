@@ -6,7 +6,10 @@ public class SelectedAuction : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new Publish()
+		["1"] = new Publish(),
+		["2"] = new AddAuctionItem(),
+		["3"] = new EditTitle(),
+		["4"] = new EditDescription()
 	};
 	public void Show()
 	{
@@ -41,6 +44,39 @@ public class SelectedAuction : IMenu
 					}
 
 					view.Execute();
+					break;
+				case ConsoleKey.D2:
+				case ConsoleKey.NumPad2:
+					_options.TryGetValue("2", out IMenuOption? add);
+					if (add is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+					if (add is AddAuctionItem addItem)
+						addItem.Execute(SelectUserAuction.Auction.Id);
+					break;
+				case ConsoleKey.D3:
+				case ConsoleKey.NumPad3:
+					_options.TryGetValue("3", out IMenuOption? name);
+					if (name is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+
+					name.Execute();
+					break;
+				case ConsoleKey.D4:
+				case ConsoleKey.NumPad4:
+					_options.TryGetValue("4", out IMenuOption? desc);
+					if (desc is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+
+					desc.Execute();
 					break;
 				case ConsoleKey.E:
 					SelectUserAuction.Auction = null;
