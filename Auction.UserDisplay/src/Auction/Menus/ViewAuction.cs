@@ -8,7 +8,7 @@ public class ViewAuction : IMenu
 	//DÄREFTER KOMMER ANVÄNDAREN FÅ VÄLJA AUKTION OCH SEN KOMMA TILL EN NY MENY DÄR MAN KAN KOLLA BUDHISTORIK, OCH LÄGGA BUD
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-
+		["1"] = new SelectAuction()
 	};
 	public void Show()
 	{
