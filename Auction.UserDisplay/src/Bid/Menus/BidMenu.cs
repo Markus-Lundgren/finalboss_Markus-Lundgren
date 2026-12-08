@@ -62,7 +62,6 @@ public class BidMenu : IMenu
 					view.Execute();
 					break;
 				case ConsoleKey.E:
-					SelectAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");
