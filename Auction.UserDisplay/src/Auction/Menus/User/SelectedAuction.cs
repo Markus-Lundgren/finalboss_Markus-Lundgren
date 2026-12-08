@@ -29,6 +29,10 @@ public class SelectedAuction : IMenu
 
 			foreach (var option in _options)
 			{
+				if (SelectUserAuction.Auction.StatusId == 2 && (option.Key == "1" || option.Key == "3"))
+					continue;
+				if (SelectUserAuction.Auction.Item is not null && option.Key == "2")
+					continue;
 				Console.WriteLine($"{option.Key}. {option.Value.Description}");
 			}
 			Console.WriteLine("E. Go back");
@@ -38,6 +42,8 @@ public class SelectedAuction : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
+					if (SelectUserAuction.Auction.StatusId == 2)
+						break;
 					_options.TryGetValue("1", out IMenuOption? view);
 					if (view is null)
 					{
@@ -49,6 +55,8 @@ public class SelectedAuction : IMenu
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
+					if (SelectUserAuction.Auction.Item is not null)
+						break;
 					_options.TryGetValue("2", out IMenuOption? add);
 					if (add is null)
 					{
@@ -60,6 +68,8 @@ public class SelectedAuction : IMenu
 					break;
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
+					if (SelectUserAuction.Auction.StatusId == 2)
+						break;
 					_options.TryGetValue("3", out IMenuOption? name);
 					if (name is null)
 					{
