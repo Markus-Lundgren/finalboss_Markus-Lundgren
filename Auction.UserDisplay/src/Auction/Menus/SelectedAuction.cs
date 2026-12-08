@@ -1,5 +1,7 @@
 namespace Auction.UserDisplay;
 
+using Auction.Core;
+
 public class SelectedAuction : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
@@ -20,6 +22,7 @@ public class SelectedAuction : IMenu
 		while (true)
 		{
 			Console.Clear();
+			SelectUserAuction.Auction = Data.Auctions.GetByAuctionId(SelectUserAuction.Auction.Id);
 			Console.WriteLine($"====Auction: {SelectUserAuction.Auction.Id}{(SelectUserAuction.Auction.Item is null ? "" : $" | {SelectUserAuction.Auction.Item.Name}")}====\n");
 
 			Console.WriteLine(SelectUserAuction.Auction.Card());
