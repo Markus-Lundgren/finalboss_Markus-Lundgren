@@ -43,12 +43,20 @@ public class CreateUser : IMenuOption
 		}
 		while (string.IsNullOrWhiteSpace(adress));
 
-		do
+		while (true)
 		{
-			Console.Write("Enter password: ");
-			password = Console.ReadLine()!;
+			password = Helper.ValidateStringInput("Enter password: ");
+			if (!Validate(password))
+				continue;
+			string passwordCheck = Helper.ValidateStringInput("Enter password again: ");
+
+			if (password != passwordCheck)
+			{
+				Console.WriteLine("Passwords does not match");
+				continue;
+			}
+			break;
 		}
-		while (!Validate(password));
 
 		u.Username = username;
 		u.Email = mail;
