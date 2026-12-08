@@ -21,9 +21,11 @@ public class ViewAuction : IMenu
 
 			if (auctions.Length > 0)
 			{
+				Console.WriteLine($"{"Id",-3} | {"Item",-25} | {"Seller",-20}");
+				Console.WriteLine("----+---------------------------+---------------");
 				foreach (Auction a in auctions)
 				{
-					Console.WriteLine($"Auction id: {a.Id} | Item: {a.Item!.Name} | Seller: {a.User!.Username}");
+					Console.WriteLine($"{a.Id,-3} | {a.Item!.Name,-25} | {a.User!.Username,-20}");
 				}
 			}
 			else
