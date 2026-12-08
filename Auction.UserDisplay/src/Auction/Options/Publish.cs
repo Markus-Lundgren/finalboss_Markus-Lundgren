@@ -10,17 +10,17 @@ public class Publish : IMenuOption
 	{
 		if (EnterMenu.ActiveUser is null)
 		{
-			Console.WriteLine("Something went wrong! No user is signed in");
+			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
 		if (SelectUserAuction.Auction is null)
 		{
-			Console.WriteLine("Something went wrong! No auction is selected");
+			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
 		if (SelectUserAuction.Auction.StatusId == 2)
 		{
-			Console.WriteLine("This auction is already published!");
+			Helper.ReadAndPause("This auction is already published!");
 			return;
 		}
 		Data.Auctions.Publish(SelectUserAuction.Auction.Id);

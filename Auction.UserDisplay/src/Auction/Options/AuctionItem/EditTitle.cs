@@ -10,22 +10,22 @@ public class EditTitle : IMenuOption
 	{
 		if (EnterMenu.ActiveUser is null)
 		{
-			Console.WriteLine("Something went wrong! No user is signed in");
+			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
 		if (SelectUserAuction.Auction is null)
 		{
-			Console.WriteLine("Something went wrong! No auction is selected");
+			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
 		if (SelectUserAuction.Auction.StatusId == 2)
 		{
-			Console.WriteLine("Can't change the name of a published auction!");
+			Helper.ReadAndPause("Can't change the name of a published auction!");
 			return;
 		}
 		if (SelectUserAuction.Auction.Item is null)
 		{
-			Console.WriteLine("No item added for this auction!");
+			Helper.ReadAndPause("No item added for this auction!");
 			return;
 		}
 

@@ -43,7 +43,7 @@ public class AddAuctionItem : IMenuOption
 		}
 		else
 		{
-			Console.WriteLine("No categories exists");
+			Helper.ReadAndPause("No categories exists");
 		}
 
 		ConsoleKey key;

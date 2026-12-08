@@ -8,7 +8,7 @@ public class ViewCreatedAuctions : IMenuOption
 	{
 		if (EnterMenu.ActiveUser is null)
 		{
-			Console.WriteLine("Something went wrong! No user is signed in");
+			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
 		CreatedAuctions ca = new();

@@ -10,17 +10,17 @@ public class EditDescription : IMenuOption
 	{
 		if (EnterMenu.ActiveUser is null)
 		{
-			Console.WriteLine("Something went wrong! No user is signed in");
+			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
 		if (SelectUserAuction.Auction is null)
 		{
-			Console.WriteLine("Something went wrong! No auction is selected");
+			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
 		if (SelectUserAuction.Auction.Item is null)
 		{
-			Console.WriteLine("No item added for this auction!");
+			Helper.ReadAndPause("No item added for this auction!");
 			return;
 		}
 
