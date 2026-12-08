@@ -24,6 +24,8 @@ public static partial class Data
 			});
 			if (rows < 1)
 				return new(1, "Could not insert auction item into database");
+
+			UpdateDate(item.AuctionId);
 			return new(0, null);
 		}
 
@@ -36,6 +38,7 @@ public static partial class Data
 				WHERE AuctionId = @Id
 			""";
 			db.Execute(query, new { Description = description, Id = id });
+			UpdateDate(id);
 			return new(0, null);
 		}
 
@@ -48,6 +51,7 @@ public static partial class Data
 				WHERE AuctionId = @Id
 			""";
 			db.Execute(query, new { Name = name, Id = id });
+			UpdateDate(id);
 			return new(0, null);
 		}
 		public static Response UpdateMinimumPrice(int id, decimal price)
@@ -59,7 +63,15 @@ public static partial class Data
 				WHERE AuctionId = @Id
 			""";
 			db.Execute(query, new { Price = price, Id = id });
+			UpdateDate(id);
 			return new(0, null);
+		}
+
+		static void UpdateDate(int id)
+		{
+			using var db = GetDBConnection();
+			string query = "UPDATE Auction SET LastUpdated = @Update WHERE Id = @Id";
+			db.Execute(query, new { Update = DateTime.Now, Id = id });
 		}
 	}
 }
