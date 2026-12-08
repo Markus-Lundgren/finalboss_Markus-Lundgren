@@ -66,5 +66,15 @@ public static partial class Data
 			using var db = GetDBConnection();
 			db.Execute("UPDATE Auction SET StatusId = 3 WHERE Id = @Id", new { Id = id });
 		}
+		public static void SetCancelled(int id)
+		{
+			using var db = GetDBConnection();
+			db.Execute("UPDATE Auction SET StatusId = 4 WHERE Id = @Id", new { Id = id });
+		}
+		public static void SetRemoved(int id)
+		{
+			using var db = GetDBConnection();
+			db.Execute("UPDATE Auction SET StatusId = 5 WHERE Id = @Id", new { Id = id });
+		}
 	}
 }
