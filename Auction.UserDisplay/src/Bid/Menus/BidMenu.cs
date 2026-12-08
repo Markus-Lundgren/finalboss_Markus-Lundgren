@@ -26,6 +26,21 @@ public class BidMenu : IMenu
 
 			Console.WriteLine(auction.Card());
 
+			Bid[] bids = Data.Bids.GetAllForAuction(auction.Id);
+			if (bids.Length == 0)
+				Console.WriteLine("No bids added for this auction!");
+			else
+			{
+				foreach (Bid b in bids)
+				{
+					User? u = Data.Users.GetById(b.UserId);
+					if (u is not null)
+					{
+						Console.WriteLine($"User: {u.Username} | Amount: {b.Amount}");
+					}
+				}
+			}
+
 			foreach (var option in _options)
 			{
 				Console.WriteLine($"{option.Key}. {option.Value.Description}");
