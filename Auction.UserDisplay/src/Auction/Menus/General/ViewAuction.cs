@@ -4,8 +4,6 @@ using Auction.Core;
 
 public class ViewAuction : IMenu
 {
-	//MÅSTE GÖRA VAL ATT VÄLJA EN AUKTION
-	//DÄREFTER KOMMER ANVÄNDAREN FÅ VÄLJA AUKTION OCH SEN KOMMA TILL EN NY MENY DÄR MAN KAN KOLLA BUDHISTORIK, OCH LÄGGA BUD
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new SelectAuction()
@@ -20,16 +18,13 @@ public class ViewAuction : IMenu
 			Console.Clear();
 			Console.WriteLine($"====All auctions====\n");
 
-			Auction[] auctions = Data.Auctions.GetAll();
+			Auction[] auctions = [.. Data.Auctions.GetAll().Where(a => a.StatusId == 2)];
 
 			if (auctions.Length > 0)
 			{
 				foreach (Auction a in auctions)
 				{
-					if ((Status)a.StatusId == Status.Ongoing)
-					{
-						Console.WriteLine(a.Card());
-					}
+					Console.WriteLine(a.Card());
 				}
 			}
 			else
