@@ -33,6 +33,6 @@ public class Publish : IMenuOption
 
 		SelectUserAuction.Auction.CreationDate = DateTime.Now;
 		SelectUserAuction.Auction.EndTime = endDate;
-		Data.Auctions.Publish(SelectUserAuction.Auction.Id);
+		Data.Auctions.Publish(SelectUserAuction.Auction.Id, endDate);
 	}
 }
