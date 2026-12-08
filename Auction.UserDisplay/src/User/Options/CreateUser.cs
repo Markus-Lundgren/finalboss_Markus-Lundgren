@@ -78,7 +78,7 @@ public class CreateUser : IMenuOption
 		}
 		if (password.Length < 8)
 		{
-			Console.WriteLine("Password must be longer than 8 characters");
+			Console.WriteLine("Password must be at least 8 characters");
 			return false;
 		}
 		if (!password.Any(char.IsDigit))
