@@ -18,7 +18,7 @@ public class SelectedAuction : IMenu
 		while (true)
 		{
 			Console.Clear();
-			Console.WriteLine($"====Auction: {SelectUserAuction.Auction.Id} | {SelectUserAuction.Auction.Item.Name}====\n");
+			Console.WriteLine($"====Auction: {SelectUserAuction.Auction.Id}{(SelectUserAuction.Auction.Item is null ? "" : $" | {SelectUserAuction.Auction.Item.Name}")}====\n");
 
 			Console.WriteLine(SelectUserAuction.Auction.Card());
 
