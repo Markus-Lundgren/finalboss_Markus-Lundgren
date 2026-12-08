@@ -23,7 +23,7 @@ public class ViewAuction : IMenu
 			{
 				foreach (Auction a in auctions)
 				{
-					Console.WriteLine(a.Card());
+					Console.WriteLine($"Auction id: {a.Id} | Item: {a.Item!.Name} | Seller: {a.User!.Username}");
 				}
 			}
 			else
