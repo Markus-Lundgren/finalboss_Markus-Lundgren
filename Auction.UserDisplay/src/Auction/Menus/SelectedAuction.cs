@@ -1,7 +1,5 @@
 namespace Auction.UserDisplay;
 
-using Auction.Core;
-
 public class SelectedAuction : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
@@ -9,7 +7,8 @@ public class SelectedAuction : IMenu
 		["1"] = new Publish(),
 		["2"] = new AddAuctionItem(),
 		["3"] = new EditTitle(),
-		["4"] = new EditDescription()
+		["4"] = new EditDescription(),
+		["5"] = new EditMinimumPrice()
 	};
 	public void Show()
 	{
@@ -77,6 +76,17 @@ public class SelectedAuction : IMenu
 					}
 
 					desc.Execute();
+					break;
+				case ConsoleKey.D5:
+				case ConsoleKey.NumPad5:
+					_options.TryGetValue("4", out IMenuOption? minBid);
+					if (minBid is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+
+					minBid.Execute();
 					break;
 				case ConsoleKey.E:
 					SelectUserAuction.Auction = null;
