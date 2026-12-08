@@ -4,13 +4,17 @@ using Auction.Core;
 
 public class SelectedAuction : IMenu
 {
+
+	// Add republish for cancelled or removed auctions 
+	// but it will create a new auction with the same item but new id and new publish data
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new Publish(),
 		["2"] = new AddAuctionItem(),
 		["3"] = new EditTitle(),
 		["4"] = new EditDescription(),
-		["5"] = new EditMinimumPrice()
+		["5"] = new EditMinimumPrice(),
+		["6"] = new RemoveAuction()
 	};
 	public void Show()
 	{
@@ -92,7 +96,7 @@ public class SelectedAuction : IMenu
 					break;
 				case ConsoleKey.D5:
 				case ConsoleKey.NumPad5:
-					_options.TryGetValue("4", out IMenuOption? minBid);
+					_options.TryGetValue("5", out IMenuOption? minBid);
 					if (minBid is null)
 					{
 						Console.WriteLine("Something went wrong");
@@ -100,6 +104,17 @@ public class SelectedAuction : IMenu
 					}
 
 					minBid.Execute();
+					break;
+				case ConsoleKey.D6:
+				case ConsoleKey.NumPad6:
+					_options.TryGetValue("6", out IMenuOption? remove);
+					if (remove is null)
+					{
+						Console.WriteLine("Something went wrong");
+						break;
+					}
+
+					remove.Execute();
 					break;
 				case ConsoleKey.E:
 					SelectUserAuction.Auction = null;
