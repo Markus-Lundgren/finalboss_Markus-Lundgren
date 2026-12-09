@@ -1,5 +1,7 @@
 using System.Globalization;
 
+namespace Auction.UserDisplay;
+
 public static class Helper
 {
 	public static void ReadAndPause(string message)
