@@ -31,9 +31,6 @@ public class EnterMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
-
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
