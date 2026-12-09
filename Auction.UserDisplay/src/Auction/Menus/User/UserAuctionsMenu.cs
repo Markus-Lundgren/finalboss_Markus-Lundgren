@@ -46,14 +46,7 @@ public class UserAuctionsMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? view);
-					if (view is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-
-					view.Execute();
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					return;

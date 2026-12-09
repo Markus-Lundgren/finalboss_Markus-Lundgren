@@ -31,25 +31,12 @@ public class EnterMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? login);
-					if (login is null)
-					{
-						Console.WriteLine("Something went wrong when trying to sign in");
-						Console.ReadKey();
-						break;
-					}
-					login.Execute();
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					_options.TryGetValue("2", out IMenuOption? create);
-					if (create is null)
-					{
-						Console.WriteLine("Something went wrong when trying to create a user");
-						break;
-					}
-					create.Execute();
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					Console.Clear();

@@ -34,13 +34,7 @@ public class MainMenu : IMenu
 
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					_options.TryGetValue("2", out IMenuOption? option);
-					if (option is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
-					option.Execute();
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					EnterMenu.ActiveUser = null;

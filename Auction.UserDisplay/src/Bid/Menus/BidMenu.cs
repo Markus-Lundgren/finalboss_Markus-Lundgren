@@ -54,19 +54,12 @@ public class BidMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					_options.TryGetValue("1", out IMenuOption? view);
-					if (view is null)
-					{
-						Console.WriteLine("Something went wrong");
-						break;
-					}
 					if (SelectAuction.Auction.SellerId == EnterMenu.ActiveUser.Id)
 					{
 						Helper.ReadAndPause("You can't place a bid on your own auction.");
 						break;
 					}
-
-					view.Execute();
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					return;
