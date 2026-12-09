@@ -71,4 +71,15 @@ public static class Helper
 		Console.SetCursorPosition(0, Console.CursorTop);
 		return output;
 	}
+
+	public static void ExecuteOption(string key, Dictionary<string, IMenuOption> dict)
+	{
+		dict.TryGetValue(key, out IMenuOption? option);
+		if (option is null)
+		{
+			Console.WriteLine("Something went wrong");
+			return;
+		}
+		option.Execute();
+	}
 }
