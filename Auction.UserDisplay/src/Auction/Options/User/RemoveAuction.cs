@@ -33,6 +33,9 @@ public class RemoveAuction : IMenuOption
 			Helper.ReadAndPause("No item is added for this auction!");
 			return;
 		}
+
+		Data.Bids.Remove(SelectUserAuction.Auction.Id);
+
 		Data.Auctions.SetRemoved(SelectUserAuction.Auction.Id);
 	}
 }
