@@ -11,6 +11,18 @@ public class AddBid : IMenuOption
 		decimal highestBid = BidMenu.Bids.Count == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
 		decimal amount;
 
+		if (SelectAuction.Auction.StatusId != 2)
+		{
+			Helper.ReadAndPause("Can't bid on an auction that is not ongoing!");
+			return;
+		}
+
+		if (SelectAuction.Auction.EndTime < DateTime.Now)
+		{
+			Helper.ReadAndPause("Can't place a bid! The auction is closed");
+			return;
+		}
+
 		if (BidMenu.Bids?.FirstOrDefault(b => b.Amount == highestBid)?.UserId == EnterMenu.ActiveUser!.Id)
 		{
 			Helper.ReadAndPause("You can't bid twice in a row on the same auction!");
