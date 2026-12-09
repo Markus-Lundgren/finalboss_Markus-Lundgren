@@ -59,7 +59,7 @@ public class CreateUser : IMenuOption
 		}
 
 		u.Username = username;
-		u.Email = mail;
+		u.Email = mail.ToLower();
 		u.SSN = ssn;
 		u.Adress = adress;
 		u.Password = password;

@@ -15,7 +15,7 @@ public class Login : IMenuOption
 		string email = Console.ReadLine()!;
 		string password = GetPassword();
 
-		Response response = Data.Users.Login(email, password, out User? user);
+		Response response = Data.Users.Login(email.ToLower(), password, out User? user);
 
 		if (response.Code == 1)
 		{
