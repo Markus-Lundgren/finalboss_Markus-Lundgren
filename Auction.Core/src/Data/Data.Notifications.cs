@@ -14,5 +14,12 @@ public static partial class Data
 
 			return [.. db.Query<Notification>(query, new { AuctionId = id })];
 		}
+		public static void Add()
+		{
+			using var db = GetDBConnection();
+			// Gör en insert
+			// finalisera
+			// Splittra på Notifikationstyp
+		}
 	}
 }
