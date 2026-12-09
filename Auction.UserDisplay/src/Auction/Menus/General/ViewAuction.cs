@@ -26,6 +26,7 @@ public class ViewAuction : IMenu
 				foreach (Auction a in auctions)
 				{
 					Console.WriteLine($"{a.Id,-3} | {a.Item!.Name,-25} | {a.User!.Username,-20}");
+					Console.WriteLine("----+---------------------------+---------------");
 				}
 			}
 			else

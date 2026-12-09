@@ -25,14 +25,17 @@ public class UserAuctionsMenu : IMenu
 
 			if (Auctions.Length > 0)
 			{
+				Console.WriteLine($"{"Id",-3} | {"Item",-25}");
+				Console.WriteLine("----+--------------------------");
 				foreach (Auction a in Auctions)
 				{
-					Console.WriteLine(a.Card());
+					Console.WriteLine($"{a.Id,-3} | {a.Item!.Name,-25}");
+					Console.WriteLine("----+--------------------------");
 				}
 			}
 			else
 			{
-				Helper.ReadAndPause("You have not created any auctions!");
+				Helper.ReadAndPause("There are no ongoing auctions!");
 			}
 
 			foreach (var option in _options)
