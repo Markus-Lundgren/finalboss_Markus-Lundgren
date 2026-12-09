@@ -65,5 +65,15 @@ public static partial class Data
 
 			return db.QueryFirstOrDefault<Bid>(query, new { Id = id });
 		}
+
+		public static void Remove(int auctionId)
+		{
+			using var db = GetDBConnection();
+
+			string query = "DELETE FROM Bid WHERE AuctionId = @AuctionId";
+
+			db.Execute(query, new { AuctionId = auctionId });
+		}
+
 	}
 }
