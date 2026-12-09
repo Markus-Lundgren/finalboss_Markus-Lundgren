@@ -5,7 +5,8 @@ public class AuctionMenu : IMenu
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["2"] = new CreateAuction(),
-		["3"] = new ViewCreatedAuctions()
+		["3"] = new ViewCreatedAuctions(),
+		["4"] = new GetWatchlist()
 	};
 	public void Show()
 	{
@@ -39,6 +40,9 @@ public class AuctionMenu : IMenu
 				case ConsoleKey.NumPad3:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
+				case ConsoleKey.D4:
+				case ConsoleKey.NumPad4:
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					return;
