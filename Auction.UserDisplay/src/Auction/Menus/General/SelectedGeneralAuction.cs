@@ -9,7 +9,8 @@ public class SelectedGeneralAuction : IMenu
 	// and option 3 which will be shown if in watchlist should be remove from watchlist
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new ShowBids()
+		["1"] = new ShowBids(),
+		["2"] = new AddToWatchlist()
 	};
 	public void Show()
 	{
@@ -40,6 +41,7 @@ public class SelectedGeneralAuction : IMenu
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
