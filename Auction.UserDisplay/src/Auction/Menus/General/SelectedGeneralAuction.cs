@@ -4,9 +4,6 @@ using Auction.Core;
 
 public class SelectedGeneralAuction : IMenu
 {
-
-	// Option 2 should be add to watchlist, 
-	// and option 3 which will be shown if in watchlist should be remove from watchlist
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
 		["1"] = new ShowBids(),
