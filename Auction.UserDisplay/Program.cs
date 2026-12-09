@@ -10,6 +10,7 @@ class Program
 		UpdateAuctions update = new();
 		Thread updateThread = new Thread(update.Start);
 
+		updateThread.Start();
 		firstThread.Start();
 	}
 }
