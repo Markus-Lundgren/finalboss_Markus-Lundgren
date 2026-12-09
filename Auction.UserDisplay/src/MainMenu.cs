@@ -15,7 +15,7 @@ public class MainMenu : IMenu
 				return;
 			Console.Clear();
 			Console.WriteLine("====Main menu====\n");
-			Console.Write($"{(EnterMenu.ActiveUser is not null ? $"\n{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
+			Console.Write($"User: {(EnterMenu.ActiveUser is not null ? $"{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
 			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
 			{
