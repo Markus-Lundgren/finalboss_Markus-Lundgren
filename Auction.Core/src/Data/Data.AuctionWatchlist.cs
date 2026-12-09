@@ -38,5 +38,29 @@ public static partial class Data
 
 			db.Execute(query, new { AuctionId = auctionId, UserId = userId });
 		}
+
+		public static Auction[] GetAll(int userId)
+		{
+			using var db = GetDBConnection();
+
+			string query = """
+				SELECT a.*, i.*, u.*, c.*
+				FROM AuctionWatchlist aw
+				JOIN Auction a ON aw.AuctionId = a.Id
+				JOIN AuctionItem i ON i.AuctionId = a.Id
+				JOIN User u ON a.SellerId = u.Id
+				JOIN Category c ON i.CategoryId = c.Id
+				WHERE aw.UserId = @UserId
+			""";
+
+			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query,
+			(auction, item, user, category) =>
+			{
+				item.Category = category;
+				auction.User = user;
+				auction.Item = item;
+				return auction;
+			}, new {UserId = userId}, splitOn:"AuctionId,Id,Id")];
+		}
 	}
 }
