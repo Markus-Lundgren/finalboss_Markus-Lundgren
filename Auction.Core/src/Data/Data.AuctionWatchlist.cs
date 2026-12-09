@@ -1,4 +1,5 @@
 using Dapper;
+using MySql.Data.MySqlClient;
 
 namespace Auction.Core;
 
@@ -11,13 +12,22 @@ public static partial class Data
 		/// </summary>
 		/// <param name="userId"></param>
 		/// <param name="auctionId"></param>
-		public static void Add(int auctionId, int userId)
+		public static Response Add(int auctionId, int userId)
 		{
 			using var db = GetDBConnection();
 
 			string query = "INSERT INTO AuctionWatchlist(AuctionId, UserId) VALUES(@AuctionId, @UserId)";
 
-			db.Execute(query, new { AuctionId = auctionId, UserId = userId });
+			try
+			{
+				db.Execute(query, new { AuctionId = auctionId, UserId = userId });
+				return new(0, null);
+			}
+			// https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062
+			catch (MySqlException e) when (e.Number == 1062)
+			{
+				return new(1, "This auction is already added to your watchlist!");
+			}
 		}
 
 		public static void Remove(int auctionId, int userId)
