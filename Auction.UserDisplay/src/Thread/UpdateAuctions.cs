@@ -14,7 +14,7 @@ public class UpdateAuctions
 					continue;
 				if (a.StatusId != 2)
 					continue;
-				if (a.EndTime > DateTime.Now)
+				if (a.EndTime < DateTime.Now)
 				{
 					Bid[] bids = Data.Bids.GetAllForAuction(a.Id);
 					Bid? highest = Data.Bids.GetHighestForAuction(a.Id);
