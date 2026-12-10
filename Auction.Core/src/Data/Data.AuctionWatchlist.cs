@@ -63,10 +63,18 @@ public static partial class Data
 			}, new {Id = id}, splitOn:"AuctionId,Id,Id")];
 		}
 
-		public static Auction[] GetAllForAuction(int auctionId)
-			=> GetAll(auctionId, "WHERE aw.AuctionId = @Id");
+		public static User[] GetAllUsersForAuction(int auctionId)
+		{
+			using var db = GetDBConnection();
 
-		public static Auction[] GetAllForUser(int userId)
-			=> GetAll(userId, "WHERE aw.UserId = @Id");
+			string query = """
+				SELECT u.*
+				FROM User u
+				JOIN AuctionWatchlist aw ON aw.UserId = u.Id
+				WHERE aw.AuctionId = @Id
+			""";
+
+			return [.. db.Query<User>(query, new { Id = auctionId })];
+		}
 	}
 }
