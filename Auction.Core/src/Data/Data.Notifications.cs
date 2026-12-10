@@ -21,12 +21,18 @@ public static partial class Data
 			string query = "SELECT * FROM Notification WHERE UserId = @Id";
 			return [.. db.Query<Notification>(query, new { Id = id })];
 		}
-		public static void Add()
+
+		public static Response Add(int auctionId, int userId, string message)
 		{
 			using var db = GetDBConnection();
-			// Gör en insert
-			// finalisera
-			// Splittra på Notifikationstyp
+			string query = """
+				INSERT INTO Notification(AuctionId, UserId, Message, CreationDate, IsRead) 
+				VALUES(@AuctionId, @UserId, @Message, @Date, 0)
+			""";
+			int affectedRows = db.Execute(query, new { AuctionId = auctionId, UserId = userId, Message = message, Date = DateTime.Now });
+			if (affectedRows < 1)
+				return new(1, "Something went wrong when trying to insert a notification!");
+			return new(0, null);
 		}
 	}
 }
