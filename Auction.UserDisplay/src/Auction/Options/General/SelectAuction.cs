@@ -23,7 +23,7 @@ public class SelectAuction : IMenuOption
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
 			Auction = Data.Auctions.GetByAuctionId(auctionId);
 		}
-		while (Auction is null && Auction.StatusId != 2);
+		while (Auction is null || Auction.StatusId != 2);
 
 		SelectedGeneralAuction s = new();
 		s.Show();
