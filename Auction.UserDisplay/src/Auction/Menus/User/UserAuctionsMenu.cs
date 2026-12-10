@@ -35,7 +35,7 @@ public class UserAuctionsMenu : IMenu
 			}
 			else
 			{
-				Helper.ReadAndPause("There are no ongoing auctions!");
+				Helper.ReadAndPause("You have not made any auctions!");
 			}
 
 			foreach (var option in _options)
