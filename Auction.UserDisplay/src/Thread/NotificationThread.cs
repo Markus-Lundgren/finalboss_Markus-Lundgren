@@ -14,7 +14,7 @@ public class NotificationThread
 				continue;
 			}
 			int notificationCount = Data.Notifications.GetAllForUser(activeUser.Id).Length;
-			Thread.Sleep(5000);
+			Thread.Sleep(2500);
 
 			User? currentUser = EnterMenu.ActiveUser;
 			if (currentUser is null || currentUser != activeUser)
@@ -24,9 +24,7 @@ public class NotificationThread
 
 			if (notificationCount < countAfter)
 			{
-				//Send message that a new notification has appeared
-				Console.WriteLine("You have a new notification!");
-				//Fix console output location later...
+				Helper.ReadAndPause("You have a new notification!");
 			}
 		}
 	}
