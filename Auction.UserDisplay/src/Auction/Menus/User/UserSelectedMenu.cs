@@ -71,12 +71,8 @@ public class UserSelectedMenu : IMenu
 					break;
 				case ConsoleKey.D4:
 				case ConsoleKey.NumPad4:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
 				case ConsoleKey.D5:
 				case ConsoleKey.NumPad5:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
 				case ConsoleKey.D6:
 				case ConsoleKey.NumPad6:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
