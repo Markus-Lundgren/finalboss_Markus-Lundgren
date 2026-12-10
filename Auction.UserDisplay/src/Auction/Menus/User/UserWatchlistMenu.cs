@@ -19,7 +19,7 @@ public class UserWatchlistMenu : IMenu
 			Console.WriteLine("====Your watchlist====\n");
 
 
-			Auction[] auctions = [.. Data.AuctionWatchList.GetAll(EnterMenu.ActiveUser.Id)];
+			Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(EnterMenu.ActiveUser.Id)];
 
 			if (auctions.Length > 0)
 			{
