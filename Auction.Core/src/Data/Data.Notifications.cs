@@ -1,6 +1,7 @@
 namespace Auction.Core;
 
 using Dapper;
+
 public static partial class Data
 {
 	public static class Notifications
@@ -39,6 +40,13 @@ public static partial class Data
 			if (affectedRows < 1)
 				return new(1, "Something went wrong when trying to insert a notification!");
 			return new(0, null);
+		}
+
+		public static void SetRead(int id)
+		{
+			using var db = GetDBConnection();
+			string query = "UPDATE Notification SET IsRead = 1 WHERE Id = @Id";
+			db.Execute(query, new { Id = id });
 		}
 	}
 }
