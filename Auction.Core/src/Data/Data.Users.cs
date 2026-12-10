@@ -158,7 +158,7 @@ public static partial class Data
 				FROM Auction a
 				{(published ? "JOIN" : "LEFT JOIN")} AuctionItem i ON a.Id = i.AuctionId
 				JOIN User u ON u.Id = a.SellerId
-				JOIN Category c ON c.Id = i.CategoryId
+				{(published ? "JOIN" : "LEFT JOIN")} Category c ON c.Id = i.CategoryId
 				WHERE a.SellerId = @SellerId
 			""";
 			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query,
