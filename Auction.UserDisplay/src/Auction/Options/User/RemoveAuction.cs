@@ -13,29 +13,36 @@ public class RemoveAuction : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
-		if (SelectUserAuction.Auction is null)
+
+		Auction? auction = SelectUserAuction.Auction;
+
+		if (auction is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 5)
+
+		if (auction.StatusId == 5)
 		{
 			Helper.ReadAndPause("This auction is already removed!");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 3)
+
+		if (auction.StatusId == 3)
 		{
 			Helper.ReadAndPause("This auction is sold!");
 			return;
 		}
-		if (SelectUserAuction.Auction.Item is null)
+
+		// Senare lägg till att detta tar bort den helt ur databasen
+		if (auction.Item is null)
 		{
 			Helper.ReadAndPause("No item is added for this auction!");
 			return;
 		}
 
-		Data.Bids.Remove(SelectUserAuction.Auction.Id);
+		Data.Bids.Remove(auction.Id);
 
-		Data.Auctions.SetRemoved(SelectUserAuction.Auction.Id);
+		Data.Auctions.SetRemoved(auction.Id);
 	}
 }
