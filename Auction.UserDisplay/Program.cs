@@ -7,8 +7,7 @@ class Program
 	{
 		EnterMenu entry = new();
 		Thread firstThread = new Thread(entry.Show);
-		UpdateAuctions update = new();
-		Thread updateThread = new Thread(update.Start);
+		Thread updateThread = new Thread(UpdateAuctions.Start);
 
 		updateThread.Start();
 		firstThread.Start();

@@ -3,7 +3,7 @@ namespace Auction.UserDisplay;
 using Auction.Core;
 public class UpdateAuctions
 {
-	public void Start()
+	public static void Start()
 	{
 		while (true)
 		{
