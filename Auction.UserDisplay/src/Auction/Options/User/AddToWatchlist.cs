@@ -13,6 +13,12 @@ public class AddToWatchlist : IMenuOption
 		if (EnterMenu.ActiveUser is null)
 			return;
 
+		if (SelectAuction.Auction.SellerId == EnterMenu.ActiveUser.Id)
+		{
+			Helper.ReadAndPause("Can't add your own auction to your watchlist");
+			return;
+		}
+
 		Response r = Data.AuctionWatchList.Add(SelectAuction.Auction.Id, EnterMenu.ActiveUser.Id);
 		if (r.Code == 1)
 			Helper.ReadAndPause(r.Message);
