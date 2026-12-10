@@ -17,9 +17,14 @@ public class NotificationMenu : IMenu
 			Console.WriteLine("====Notifications====\n");
 			Console.Write($"User: {(EnterMenu.ActiveUser is not null ? $"{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
 
-			// Notification get if bidded higher, 
-			// get current highest, get has bidded
-			// Spara nuvarande bid amount för varje auction
+			Notification[] notifications = Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id);
+
+			foreach (Notification n in notifications)
+			{
+				Console.WriteLine("---------------------------");
+				Console.WriteLine($"{(n.IsRead ? "(R)" : "(U)")} {n.Message}");
+				Console.WriteLine("---------------------------");
+			}
 
 			foreach (var option in _options)
 			{
