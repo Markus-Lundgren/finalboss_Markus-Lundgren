@@ -91,7 +91,13 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 
-			string query = "DELETE FROM Auction WHERE Id = @Id";
+			string query = """
+				DELETE FROM AuctionWatchlist WHERE AuctionId = @Id;
+				DELETE FROM Notification WHERE AuctionId = @Id;
+				DELETE FROM Bid WHERE AuctionId = @Id;
+				DELETE FROM AuctionItem WHERE AuctionId = @Id;
+				DELETE FROM Auction WHERE Id = @Id;
+				""";
 
 			db.Execute(query, new { Id = id });
 		}
