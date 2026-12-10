@@ -6,7 +6,8 @@ public class MainMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["2"] = new NotificationOption()
+		["2"] = new NotificationOption(),
+		["3"] = new DeleteUser()
 	};
 	public void Show()
 	{
@@ -38,6 +39,8 @@ public class MainMenu : IMenu
 
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
+				case ConsoleKey.D3:
+				case ConsoleKey.NumPad3:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
