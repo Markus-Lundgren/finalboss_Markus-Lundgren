@@ -29,7 +29,13 @@ public static partial class Data
 				INSERT INTO Notification(AuctionId, UserId, Message, CreationDate, IsRead) 
 				VALUES(@AuctionId, @UserId, @Message, @Date, 0)
 			""";
-			int affectedRows = db.Execute(query, new { AuctionId = auctionId, UserId = userId, Message = message, Date = DateTime.Now });
+			int affectedRows = db.Execute(query, new
+			{
+				AuctionId = auctionId,
+				UserId = userId,
+				Message = message,
+				Date = DateTime.Now
+			});
 			if (affectedRows < 1)
 				return new(1, "Something went wrong when trying to insert a notification!");
 			return new(0, null);
