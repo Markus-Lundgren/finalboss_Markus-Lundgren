@@ -20,7 +20,7 @@ public class NotificationMenu : IMenu
 
 			Notification[] notifications = Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id);
 
-			foreach (Notification n in notifications)
+			foreach (Notification n in notifications.Reverse())
 			{
 				Console.WriteLine("---------------------------");
 				Console.WriteLine($"{(n.IsRead ? "(R)" : "(U)")} {n.Message}");
@@ -38,7 +38,7 @@ public class NotificationMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
