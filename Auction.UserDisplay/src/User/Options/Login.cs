@@ -13,7 +13,7 @@ public class Login : IMenuOption
 	{
 		Console.Write("Enter email: ");
 		string email = Console.ReadLine()!;
-		string password = GetPassword();
+		string password = Helper.GetPassword();
 
 		Response response = Data.Users.Login(email.ToLower(), password, out User? user);
 
@@ -29,38 +29,5 @@ public class Login : IMenuOption
 			MainMenu main = new();
 			main.Show();
 		}
-	}
-
-	public static string GetPassword(string message = "Enter password: ")
-	{
-		Console.Write(message);
-		StringBuilder sb = new();
-		int cursorLeft = Console.CursorLeft;
-		int cursorTop = Console.CursorTop;
-
-		while (true)
-		{
-			ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
-
-			if (keyInfo.Key == ConsoleKey.Enter)
-				break;
-
-			if ((keyInfo.Key == ConsoleKey.Backspace || keyInfo.Key == ConsoleKey.Delete) && sb.Length > 0)
-			{
-				sb.Remove(sb.Length - 1, 1);
-				int currentCol = cursorLeft + sb.Length;
-				Console.SetCursorPosition(currentCol, cursorTop);
-				Console.Write(' ');
-				Console.SetCursorPosition(currentCol, cursorTop);
-			}
-
-			if (!char.IsControl(keyInfo.KeyChar))
-			{
-				sb.Append(keyInfo.KeyChar);
-				Console.Write('*');
-			}
-		}
-
-		return sb.ToString();
 	}
 }

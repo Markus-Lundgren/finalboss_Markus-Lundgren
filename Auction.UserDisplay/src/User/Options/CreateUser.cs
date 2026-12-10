@@ -45,10 +45,10 @@ public class CreateUser : IMenuOption
 
 		while (true)
 		{
-			password = Helper.ValidateStringInput("Enter password: ");
+			password = Helper.GetPassword();
 			if (!Validate(password))
 				continue;
-			string passwordCheck = Helper.ValidateStringInput("Enter password again: ");
+			string passwordCheck = Helper.GetPassword("Enter password again: ");
 
 			if (password != passwordCheck)
 			{
