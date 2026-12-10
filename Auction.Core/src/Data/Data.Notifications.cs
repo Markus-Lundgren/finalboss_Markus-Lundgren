@@ -48,5 +48,12 @@ public static partial class Data
 			string query = "UPDATE Notification SET IsRead = 1 WHERE Id = @Id";
 			db.Execute(query, new { Id = id });
 		}
+
+		public static void DeleteForUser(int userId)
+		{
+			using var db = GetDBConnection();
+			string query = "DELETE FROM Notification WHERE UserId = @UserId";
+			db.Execute(query, new { UserId = userId });
+		}
 	}
 }
