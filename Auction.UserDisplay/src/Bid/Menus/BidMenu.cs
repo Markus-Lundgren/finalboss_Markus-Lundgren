@@ -33,7 +33,7 @@ public class BidMenu : IMenu
 				Console.WriteLine("No bids added for this auction!");
 			else
 			{
-				foreach (Bid b in Bids)
+				foreach (Bid b in Bids.Reverse())
 				{
 					User? u = Data.Users.GetById(b.UserId);
 					if (u is not null)
