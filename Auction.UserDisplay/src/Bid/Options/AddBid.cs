@@ -46,6 +46,8 @@ public class AddBid : IMenuOption
 			}
 			break;
 		}
+		// Store bid list before placing bid, prevent error with multiple bids at smae time
+		Bid[] bids = Data.Bids.GetAllForAuction(SelectAuction.Auction.Id);
 
 		Bid bid = new()
 		{
@@ -63,10 +65,10 @@ public class AddBid : IMenuOption
 		}
 		Data.Notifications.Add(bid.AuctionId, SelectAuction.Auction.SellerId,
 			$"{EnterMenu.ActiveUser.Username} placed a bid with {bid.Amount}kr on your auction: {SelectAuction.Auction.Item.Name}");
-		Bid[] bids = Data.Bids.GetAllForAuction(SelectAuction.Auction.Id);
-		if (bids.Length >= 2)
+
+		if (bids.Length >= 1)
 		{
-			Bid b = bids[^2];
+			Bid b = bids[^1];
 			Data.Notifications.Add(b.AuctionId, b.UserId, $"Someone has placed a higher bid on auction: {SelectAuction.Auction.Item.Name}");
 		}
 
