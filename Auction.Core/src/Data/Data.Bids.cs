@@ -87,5 +87,14 @@ public static partial class Data
 			db.Execute(query, new { AuctionId = auctionId });
 		}
 
+		public static void DeleteUserBidsForAuction(int userId, int auctionId)
+		{
+			using var db = GetDBConnection();
+
+			string query = "DELETE FROM Bid WHERE UserId = @UserId AND AuctionId = @AuctionId";
+
+			db.Execute(query, new { UserId = userId, AuctionId = auctionId });
+		}
+
 	}
 }
