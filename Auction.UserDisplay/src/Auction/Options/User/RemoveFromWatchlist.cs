@@ -11,6 +11,8 @@ public class RemoveFromWatchlist : IMenuOption
 		if (EnterMenu.ActiveUser is null)
 			return;
 
+		Console.Clear();
+
 		Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(EnterMenu.ActiveUser.Id)];
 
 		if (auctions.Length > 0)
