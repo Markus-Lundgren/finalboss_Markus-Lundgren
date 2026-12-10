@@ -43,7 +43,7 @@ public static partial class Data
 		{
 			using var db = GetDBConnection();
 
-			string query = $"""
+			string query = """
 				SELECT a.*, i.*, u.*, c.*
 				FROM AuctionWatchlist aw
 				JOIN Auction a ON aw.AuctionId = a.Id
