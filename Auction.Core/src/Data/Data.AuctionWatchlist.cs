@@ -39,7 +39,7 @@ public static partial class Data
 			db.Execute(query, new { AuctionId = auctionId, UserId = userId });
 		}
 
-		static Auction[] GetAll(int id, string filter)
+		public static Auction[] GetAllForUser(int id)
 		{
 			using var db = GetDBConnection();
 
@@ -50,7 +50,7 @@ public static partial class Data
 				JOIN AuctionItem i ON i.AuctionId = a.Id
 				JOIN User u ON a.SellerId = u.Id
 				JOIN Category c ON i.CategoryId = c.Id
-				{filter}
+				WHERE aw.UserId = @Id
 			""";
 
 			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query,
