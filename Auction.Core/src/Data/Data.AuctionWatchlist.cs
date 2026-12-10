@@ -39,18 +39,18 @@ public static partial class Data
 			db.Execute(query, new { AuctionId = auctionId, UserId = userId });
 		}
 
-		public static Auction[] GetAll(int userId)
+		static Auction[] GetAll(int id, string filter)
 		{
 			using var db = GetDBConnection();
 
-			string query = """
+			string query = $"""
 				SELECT a.*, i.*, u.*, c.*
 				FROM AuctionWatchlist aw
 				JOIN Auction a ON aw.AuctionId = a.Id
 				JOIN AuctionItem i ON i.AuctionId = a.Id
 				JOIN User u ON a.SellerId = u.Id
 				JOIN Category c ON i.CategoryId = c.Id
-				WHERE aw.UserId = @UserId
+				{filter}
 			""";
 
 			return [.. db.Query<Auction, AuctionItem, User, Category, Auction>(query,
@@ -60,7 +60,13 @@ public static partial class Data
 				auction.User = user;
 				auction.Item = item;
 				return auction;
-			}, new {UserId = userId}, splitOn:"AuctionId,Id,Id")];
+			}, new {Id = id}, splitOn:"AuctionId,Id,Id")];
 		}
+
+		public static Auction[] GetAllForAuction(int auctionId)
+			=> GetAll(auctionId, "WHERE aw.AuctionId = @Id");
+
+		public static Auction[] GetAllForUser(int userId)
+			=> GetAll(userId, "WHERE aw.UserId = @Id");
 	}
 }
