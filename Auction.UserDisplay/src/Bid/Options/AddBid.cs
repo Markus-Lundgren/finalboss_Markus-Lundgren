@@ -11,6 +11,9 @@ public class AddBid : IMenuOption
 		decimal highestBid = BidMenu.Bids.Count == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
 		decimal amount;
 
+		if (SelectAuction.Auction is null)
+			return;
+
 		if (SelectAuction.Auction.StatusId != 2)
 		{
 			Helper.ReadAndPause("Can't bid on an auction that is not ongoing!");
@@ -47,7 +50,7 @@ public class AddBid : IMenuOption
 		Bid bid = new()
 		{
 			Amount = amount,
-			AuctionId = SelectAuction.Auction!.Id,
+			AuctionId = SelectAuction.Auction.Id,
 			BidDate = DateTime.Now,
 			UserId = EnterMenu.ActiveUser!.Id
 		};
