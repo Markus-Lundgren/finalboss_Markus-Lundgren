@@ -61,6 +61,15 @@ public class AddBid : IMenuOption
 			Helper.ReadAndPause(r.Message);
 			return;
 		}
+		Data.Notifications.Add(bid.AuctionId, SelectAuction.Auction.SellerId,
+			$"{EnterMenu.ActiveUser.Username} placed a bid with {bid.Amount}kr on your auction: {SelectAuction.Auction.Item.Name}");
+		Bid[] bids = Data.Bids.GetAllForAuction(SelectAuction.Auction.Id);
+		if (bids.Length >= 2)
+		{
+			Bid b = bids[^2];
+			Data.Notifications.Add(b.AuctionId, b.UserId, $"Someone has placed a higher bid on auction: {SelectAuction.Auction.Item.Name}");
+		}
+
 	}
 
 	static decimal GetMinimumBidincrease(decimal current) => current switch
