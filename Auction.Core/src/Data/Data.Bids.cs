@@ -50,6 +50,18 @@ public static partial class Data
 
 			return [.. db.Query<Bid>(query, new { Id = id })];
 		}
+		public static Bid[] GetAllForUser(int id)
+		{
+			using var db = GetDBConnection();
+
+			string query = $""" 
+				SELECT b.* FROM Bid b
+				JOIN Auction a ON b.AuctionId = a.Id
+				WHERE b.UserId = @Id
+			""";
+
+			return [.. db.Query<Bid>(query, new { Id = id })];
+		}
 
 		public static Bid? GetHighestForAuction(int id)
 		{
