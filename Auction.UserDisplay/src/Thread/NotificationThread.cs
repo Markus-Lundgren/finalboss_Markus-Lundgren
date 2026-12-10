@@ -25,6 +25,8 @@ public class NotificationThread
 			if (notificationCount < countAfter)
 			{
 				//Send message that a new notification has appeared
+				Console.WriteLine("You have a new notification!");
+				//Fix console output location later...
 			}
 		}
 	}
