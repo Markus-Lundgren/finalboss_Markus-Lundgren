@@ -27,7 +27,7 @@ public class UserWatchlistMenu : IMenu
 				Console.WriteLine("----+---------------------------+---------------");
 				foreach (Auction a in auctions)
 				{
-					Console.WriteLine($"{a.Id,-3} | {$"{a.Item!.Name}{(a.StatusId != 2 ? $" ({((Status)a.StatusId).ToString()[0]})" : "")}",-25} | {a.User!.Username,-20}");
+					Console.WriteLine($"{a.Id,-3} | {$"{(a.Item is not null ? a.Item.Name : "Deleted auction")}{(a.StatusId != 2 ? $" ({((Status)a.StatusId).ToString()[0]})" : "")}",-25} | {a.User!.Username,-20}");
 				}
 			}
 			else
