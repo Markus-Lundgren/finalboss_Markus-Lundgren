@@ -8,8 +8,6 @@ public class RemoveFromWatchlist : IMenuOption
 
 	public void Execute()
 	{
-		if (SelectAuction.Auction is null)
-			return;
 		if (EnterMenu.ActiveUser is null)
 			return;
 
