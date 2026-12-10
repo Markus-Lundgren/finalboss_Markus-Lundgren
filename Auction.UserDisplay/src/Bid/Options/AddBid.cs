@@ -8,7 +8,7 @@ public class AddBid : IMenuOption
 
 	public void Execute()
 	{
-		decimal highestBid = BidMenu.Bids.Count == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
+		decimal highestBid = BidMenu.Bids.Length == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
 		decimal amount;
 
 		if (SelectAuction.Auction is null)

@@ -11,7 +11,7 @@ public class BidMenu : IMenu
 		["1"] = new AddBid()
 	};
 
-	public static List<Bid> Bids;
+	public static Bid[] Bids = [];
 	public void Show()
 	{
 		if (EnterMenu.ActiveUser is null)
@@ -28,8 +28,8 @@ public class BidMenu : IMenu
 
 			Console.WriteLine(auction.Card());
 
-			Bids = Data.Bids.GetAllForAuction(auction.Id).ToList();
-			if (Bids.Count == 0)
+			Bids = Data.Bids.GetAllForAuction(auction.Id);
+			if (Bids.Length == 0)
 				Console.WriteLine("No bids added for this auction!");
 			else
 			{
