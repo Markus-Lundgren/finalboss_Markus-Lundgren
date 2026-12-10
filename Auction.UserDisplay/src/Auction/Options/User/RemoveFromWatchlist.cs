@@ -13,7 +13,7 @@ public class RemoveFromWatchlist : IMenuOption
 		if (EnterMenu.ActiveUser is null)
 			return;
 
-		Auction[] auctions = [.. Data.AuctionWatchList.GetAll(EnterMenu.ActiveUser.Id)];
+		Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(EnterMenu.ActiveUser.Id)];
 
 		if (auctions.Length > 0)
 		{
