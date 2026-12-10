@@ -86,5 +86,14 @@ public static partial class Data
 			using var db = GetDBConnection();
 			db.Execute("UPDATE Auction SET StatusId = 5 WHERE Id = @Id", new { Id = id });
 		}
+
+		public static void Delete(int id)
+		{
+			using var db = GetDBConnection();
+
+			string query = "DELETE FROM Auction WHERE Id = @Id";
+
+			db.Execute(query, new { Id = id });
+		}
 	}
 }
