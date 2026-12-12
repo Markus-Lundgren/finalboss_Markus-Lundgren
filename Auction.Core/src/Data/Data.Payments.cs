@@ -18,5 +18,13 @@ public static partial class Data
 				"SELECT * FROM Payment WHERE AuctionId = @AuctionId",
 				new { AuctionId = id });
 		}
+
+		public static Payment[] GetAllByUserId(int id)
+		{
+			using var db = GetDBConnection();
+			return [.. db.Query<Payment>(
+				"SELECT * FROM Payment WHERE UserId = @UserId",
+				new { UserId = id })];
+		}
 	}
 }
