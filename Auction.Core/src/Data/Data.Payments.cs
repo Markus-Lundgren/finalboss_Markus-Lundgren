@@ -26,5 +26,23 @@ public static partial class Data
 				"SELECT * FROM Payment WHERE UserId = @UserId",
 				new { UserId = id })];
 		}
+
+		public static void Add(int auctionId, int userId, decimal amount)
+		{
+			using var db = GetDBConnection();
+
+			string query = """
+				INSERT INTO Payment(AuctionId, UserId, Amount, CreatedAt, PaidAt)
+				VALUES(@AuctionId, @UserId, @Amount, @Created, NULL)
+			""";
+
+			db.Execute(query, new
+			{
+				AuctionId = auctionId,
+				UserId = userId,
+				Amount = amount,
+				Created = DateTime.Now
+			});
+		}
 	}
 }
