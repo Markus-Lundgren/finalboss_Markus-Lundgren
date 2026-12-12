@@ -11,5 +11,12 @@ public static partial class Data
 			using var db = GetDBConnection();
 			return [.. db.Query<Payment>("SELECT * FROM Payment")];
 		}
+		public static Payment? GetByAuctionId(int id)
+		{
+			using var db = GetDBConnection();
+			return db.QueryFirstOrDefault<Payment>(
+				"SELECT * FROM Payment WHERE AuctionId = @AuctionId",
+				new { AuctionId = id });
+		}
 	}
 }
