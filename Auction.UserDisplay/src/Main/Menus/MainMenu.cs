@@ -21,10 +21,7 @@ public class MainMenu : IMenu
 			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
 			{
-				if (option.Key == "2")
-					Console.WriteLine($"{option.Key}. {option.Value.Description} {$"({Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id).Count(n => n.IsRead == false)})"}");
-				else
-					Console.WriteLine($"{option.Key}. {option.Value.Description}");
+				Console.WriteLine($"{option.Key}. {option.Value.Description}");
 			}
 			Console.WriteLine("E. Sign out");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
