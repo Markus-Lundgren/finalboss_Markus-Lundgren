@@ -14,7 +14,7 @@ SQL constraint för extra säkerhet plus en bra check i C#.
 Nice att man kan ändra och fixa delar av den innan publikation! 
 
 ### Borttagningsflöde
-Bud på aktion som tas bort bör inte rensas.
+Bud på auktion som tas bort bör inte rensas.
 Istället bör användarna informeras om att aktionen avbröts av säljaren.
 Säljaren bör behöva skapa om aktionen, inte kunna återuppladda den originella.
 
@@ -40,3 +40,16 @@ Implementerar det
 ### Dataflöde
 Timmy finner att det är bra uppdelat.
 Namnet på Helper tycker han var missvisande, han föreslår UIHelper
+
+
+## Tankar
+### Vad var den viktigaste feedbacken du fick?
+Tänka på separation och redundans mer
+### Vad såg du i den andras kod som du vill ta med dig?
+Utvecklande Response metod jämtemot den jag har, samt väldigt bra separation
+### Vad var svårt med att granska någon annans kod?
+Sätta sig in i den andra personens tankeflöde
+### Vad skulle du ändra först i ditt eget projekt, och varför?
+Småfel och tankemissar som leder till buggar
+### Vad har varit svårast med projektet och vad har du lärt dig?
+Svårast har varit att hålla projektet rent samtidigt som man utforskar något nytt
