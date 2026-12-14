@@ -1,3 +1,42 @@
 # Auktion
 
 [![SQL Visualizer](/DB_SCHEMA.png)](/DB_SCHEMA.png)
+
+## Timmy's Noter om Markus projekt
+### Visa inte slutanvändaren om det är lösen eller username som failar vid inlosgg. 
+CWE-204
+https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#incorrect-and-correct-response-examples
+
+### Tillåter minus som reserveringspris och publiceringsdatum
+SQL constraint för extra säkerhet plus en bra check i C#.
+
+### Snyggt att aktioner ligger som draft innan de publiceras
+Nice att man kan ändra och fixa delar av den innan publikation! 
+
+### Borttagningsflöde
+Bud på aktion som tas bort bör inte rensas.
+Istället bör användarna informeras om att aktionen avbröts av säljaren.
+Säljaren bör behöva skapa om aktionen, inte kunna återuppladda den originella.
+
+### Timmy's tankar om Markus som projektpartner
+Väl insatt i sitt flöde. Kan resonera för sina val samt för- och nackdelarna för dessa. 
+Tar emot feedback graciöst och resonerar för- och nackdelar med feedbacken istället för att varken implementera eller avvärja i blindo. 
+
+## Timmy går igenom kod
+
+### Live update
+Verkade vara svårt att följa flödet
+Frågor om användaren är inloggad checken jag har
+Mitt svar: Man kan ha loggat ut och ändrat användare när tråden sover
+Föreslag: Splitra up så man sparar tidigare värde i klassen över while loopen och använda thread sleep längst end
+Implementerade: 
+
+### Menyflöde
+
+Positiv respons till separation av concerns
+Feedback: hade döpt om Description till Label, och fixa så att notification abar bryr sig om sina grejer
+Implementerar det
+
+### Dataflöde
+Timmy finner att det är bra uppdelat.
+Namnet på Helper tycker han var missvisande, han föreslår UIHelper
