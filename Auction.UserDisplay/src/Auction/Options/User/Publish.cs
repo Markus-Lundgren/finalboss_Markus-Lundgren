@@ -36,9 +36,9 @@ public class Publish : IMenuOption
 		int days;
 		do
 		{
-			Console.Write("Enter days to publish: ");
+			Console.Write("Enter days to publish (1-31): ");
 		}
-		while (!int.TryParse(Console.ReadLine(), out days) && days > 0 && days <= 31);
+		while (!int.TryParse(Console.ReadLine(), out days) || days < 1 || days > 31);
 		DateTime endDate = DateTime.Now.AddDays(days);
 
 		SelectUserAuction.Auction.CreationDate = DateTime.Now;
