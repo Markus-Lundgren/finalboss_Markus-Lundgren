@@ -41,7 +41,7 @@ public static partial class Data
 				FROM Auction a
 				LEFT JOIN AuctionItem i ON i.AuctionId = a.Id
 				JOIN User u ON u.Id = a.SellerId
-				JOIN Category c ON c.Id = i.CategoryId
+				LEFT JOIN Category c ON c.Id = i.CategoryId
 				WHERE a.Id = @Id
 			""";
 
