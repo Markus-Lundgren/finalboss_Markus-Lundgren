@@ -3,29 +3,27 @@ namespace Auction.UserDisplay;
 using Auction.Core;
 public class NotificationThread
 {
+	static int _lastNotCount = 0;
 	public static void Start()
 	{
 		while (true)
 		{
 			User? activeUser = EnterMenu.ActiveUser;
+
 			if (activeUser is null)
 			{
 				Thread.Sleep(1000);
 				continue;
 			}
-			int notificationCount = Data.Notifications.GetAllForUser(activeUser.Id).Length;
-			Thread.Sleep(2500);
 
-			User? currentUser = EnterMenu.ActiveUser;
-			if (currentUser is null || currentUser != activeUser)
-				continue;
+			int currentNot = Data.Notifications.GetAllForUser(activeUser.Id).Length;
 
-			int countAfter = Data.Notifications.GetAllForUser(activeUser.Id).Length;
-
-			if (notificationCount < countAfter)
+			if (_lastNotCount < currentNot)
 			{
 				Helper.ReadAndPause("You have a new notification!");
 			}
+			_lastNotCount = currentNot;
+			Thread.Sleep(2500);
 		}
 	}
 }
