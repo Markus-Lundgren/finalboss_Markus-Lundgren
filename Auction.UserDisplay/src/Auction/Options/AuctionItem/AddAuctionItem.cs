@@ -25,9 +25,20 @@ public class AddAuctionItem : IMenuOption
 		{
 			Name = Helper.ValidateStringInput("Enter item name: "),
 			Description = Helper.ValidateStringInput("Write a description about the item: "),
-			MinimumBid = Helper.ValidateDecimalInput("Enter minimum price: "),
 			AuctionId = _auctionId
 		};
+
+		while (true)
+		{
+			item.MinimumBid = Helper.ValidateDecimalInput("Enter minimum price: ");
+
+			if (item.MinimumBid < 0)
+			{
+				Console.WriteLine("Can't put a negative amount!");
+				continue;
+			}
+			break;
+		}
 
 		Category[] categories = Data.Categories.GetAll();
 
