@@ -97,11 +97,8 @@ public static partial class Data
 			string query = "SELECT * FROM User WHERE Email = @Email";
 			user = db.QueryFirstOrDefault<User>(query, new { Email = email });
 
-			if (user is null || user.IsDeleted)
-				return new(1, $"No user found with email: {email}");
-
-			if (!BCrypt.Verify(password, user.Password))
-				return new(1, $"Wrong password!");
+			if (user is null || user.IsDeleted || !BCrypt.Verify(password, user.Password))
+				return new(1, "Email or password is wrong!");
 
 			if (user.IsSuspended)
 				return new(1, $"{user.Username} | Your account is suspended.");
