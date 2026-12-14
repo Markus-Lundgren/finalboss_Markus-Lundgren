@@ -3,7 +3,7 @@ namespace Auction.UserDisplay;
 using Auction.Core;
 public class NotificationThread
 {
-	static int _lastNotCount = 0;
+	static int _lastNotCount = -1;
 	public static void Start()
 	{
 		while (true)
@@ -17,6 +17,9 @@ public class NotificationThread
 			}
 
 			int currentNot = Data.Notifications.GetAllForUser(activeUser.Id).Length;
+
+			if (_lastNotCount == -1)
+				_lastNotCount = currentNot;
 
 			if (_lastNotCount < currentNot)
 			{
