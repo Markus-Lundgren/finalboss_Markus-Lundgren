@@ -6,7 +6,8 @@ public class NotificationMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new MarkAsRead()
+		["1"] = new MarkAsRead(),
+		["2"] = new ShowAll()
 	};
 	public void Show()
 	{
@@ -20,10 +21,10 @@ public class NotificationMenu : IMenu
 
 			Notification[] notifications = Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id);
 
-			foreach (Notification n in notifications.Reverse())
+			foreach (Notification n in notifications.Reverse().Where(n => !n.IsRead))
 			{
 				Console.WriteLine("---------------------------");
-				Console.WriteLine($"{(n.IsRead ? "(R)" : "(U)")} {n.Message}");
+				Console.WriteLine($"{n.Message}");
 				Console.WriteLine("---------------------------");
 			}
 
@@ -38,11 +39,9 @@ public class NotificationMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-
+					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
 					return;
