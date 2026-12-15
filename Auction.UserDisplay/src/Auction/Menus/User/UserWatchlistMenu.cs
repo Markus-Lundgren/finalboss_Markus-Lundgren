@@ -6,7 +6,8 @@ public class UserWatchlistMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new RemoveFromWatchlist()
+		["1"] = new RemoveFromWatchlist(),
+		["2"] = new SelectAuction()
 	};
 	public void Show()
 	{
