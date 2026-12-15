@@ -30,16 +30,10 @@ public class AuctionMenu : IMenu
 					ViewAuction v = new();
 					v.Show();
 					break;
-
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
-
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
 				case ConsoleKey.D4:
 				case ConsoleKey.NumPad4:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);

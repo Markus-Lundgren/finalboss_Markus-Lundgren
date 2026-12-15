@@ -40,10 +40,6 @@ public class AllNotificationsMenu : IMenu
 				case ConsoleKey.NumPad1:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
-				case ConsoleKey.D2:
-				case ConsoleKey.NumPad2:
-
-					break;
 				case ConsoleKey.E:
 					return;
 				default:

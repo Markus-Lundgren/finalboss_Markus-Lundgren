@@ -34,23 +34,9 @@ public class SelectedGeneralAuction : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
-					break;
-				case ConsoleKey.D3:
-				case ConsoleKey.NumPad3:
-					break;
-				case ConsoleKey.D4:
-				case ConsoleKey.NumPad4:
-					break;
-				case ConsoleKey.D5:
-				case ConsoleKey.NumPad5:
-					break;
-				case ConsoleKey.D6:
-				case ConsoleKey.NumPad6:
 					break;
 				case ConsoleKey.E:
 					SelectAuction.Auction = null;
