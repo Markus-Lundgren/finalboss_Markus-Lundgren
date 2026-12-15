@@ -72,7 +72,7 @@ public class CreateUser : IMenuOption
 			return;
 		}
 
-		EnterMenu.ActiveUser = Data.Users.GetById(int.Parse(r.Message));
+		GlobalUser.User = Data.Users.GetById(int.Parse(r.Message));
 		MainMenu main = new();
 		main.Show();
 	}

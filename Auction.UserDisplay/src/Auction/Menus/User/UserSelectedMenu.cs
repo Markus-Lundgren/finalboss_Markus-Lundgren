@@ -18,7 +18,7 @@ public class UserSelectedMenu : IMenu
 	};
 	public void Show()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 			return;
 		if (SelectUserAuction.Auction is null)
 			return;

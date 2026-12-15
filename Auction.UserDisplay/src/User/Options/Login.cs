@@ -25,7 +25,7 @@ public class Login : IMenuOption
 		if (user is not null)
 		{
 			Console.WriteLine(user.Username);
-			EnterMenu.ActiveUser = user;
+			GlobalUser.User = user;
 			MainMenu main = new();
 			main.Show();
 		}

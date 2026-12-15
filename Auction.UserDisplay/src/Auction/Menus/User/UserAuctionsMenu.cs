@@ -18,10 +18,10 @@ public class UserAuctionsMenu : IMenu
 			Console.Clear();
 			Console.WriteLine("====Your auctions====\n");
 
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 
-			Auctions = Data.Users.GetAllCreatedAuctionsForUser(EnterMenu.ActiveUser.Id, false);
+			Auctions = Data.Users.GetAllCreatedAuctionsForUser(GlobalUser.User.Id, false);
 
 			if (Auctions.Length > 0)
 			{

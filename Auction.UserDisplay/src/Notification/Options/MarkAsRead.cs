@@ -8,13 +8,13 @@ public class MarkAsRead : IMenuOption
 
 	public void Execute()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
 
-		Notification[] notifications = [.. Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id).Where(n => !n.IsRead)];
+		Notification[] notifications = [.. Data.Notifications.GetAllForUser(GlobalUser.User.Id).Where(n => !n.IsRead)];
 		if (notifications.Length < 1)
 		{
 			Helper.ReadAndPause("All notifications are already read");

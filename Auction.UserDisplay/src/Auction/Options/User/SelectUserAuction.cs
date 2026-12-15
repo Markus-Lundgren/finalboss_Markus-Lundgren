@@ -10,7 +10,7 @@ public class SelectUserAuction : IMenuOption
 
 	public void Execute()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 		{
 			Helper.ReadAndPause("No user signed in");
 			return;

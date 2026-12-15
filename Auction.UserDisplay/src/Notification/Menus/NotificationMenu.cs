@@ -13,13 +13,13 @@ public class NotificationMenu : IMenu
 	{
 		while (true)
 		{
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 			Console.Clear();
 			Console.WriteLine("====Notifications====\n");
-			Console.Write($"User: {(EnterMenu.ActiveUser is not null ? $"{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
+			Console.Write($"User: {(GlobalUser.User is not null ? $"{GlobalUser.User.Username}\n" : string.Empty)}");
 
-			Notification[] notifications = Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id);
+			Notification[] notifications = Data.Notifications.GetAllForUser(GlobalUser.User.Id);
 
 			foreach (Notification n in notifications.Reverse().Where(n => !n.IsRead))
 			{

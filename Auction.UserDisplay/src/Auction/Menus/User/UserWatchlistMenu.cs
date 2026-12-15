@@ -13,14 +13,14 @@ public class UserWatchlistMenu : IMenu
 	{
 		while (true)
 		{
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 
 			Console.Clear();
 			Console.WriteLine("====Your watchlist====\n");
 
 
-			Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(EnterMenu.ActiveUser.Id)];
+			Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(GlobalUser.User.Id)];
 
 			if (auctions.Length > 0)
 			{

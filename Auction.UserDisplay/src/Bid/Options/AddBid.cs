@@ -26,7 +26,7 @@ public class AddBid : IMenuOption
 			return;
 		}
 
-		if (BidMenu.Bids?.FirstOrDefault(b => b.Amount == highestBid)?.UserId == EnterMenu.ActiveUser!.Id)
+		if (BidMenu.Bids?.FirstOrDefault(b => b.Amount == highestBid)?.UserId == GlobalUser.User!.Id)
 		{
 			Helper.ReadAndPause("You can't bid twice in a row on the same auction!");
 			return;
@@ -54,7 +54,7 @@ public class AddBid : IMenuOption
 			Amount = amount,
 			AuctionId = SelectAuction.Auction.Id,
 			BidDate = DateTime.Now,
-			UserId = EnterMenu.ActiveUser!.Id
+			UserId = GlobalUser.User!.Id
 		};
 
 		Response r = Data.Bids.CreateBidForAuction(bid);
@@ -64,7 +64,7 @@ public class AddBid : IMenuOption
 			return;
 		}
 		Data.Notifications.Add(bid.AuctionId, SelectAuction.Auction.SellerId,
-			$"{EnterMenu.ActiveUser.Username} placed a bid with {bid.Amount}kr on your auction: {SelectAuction.Auction.Item.Name}");
+			$"{GlobalUser.User.Username} placed a bid with {bid.Amount}kr on your auction: {SelectAuction.Auction.Item.Name}");
 
 		if (bids.Length >= 1)
 		{

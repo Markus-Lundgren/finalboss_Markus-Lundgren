@@ -12,7 +12,7 @@ public class ViewAuction : IMenu
 	{
 		while (true)
 		{
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 			Console.Clear();
 			Console.WriteLine($"====All auctions====\n");

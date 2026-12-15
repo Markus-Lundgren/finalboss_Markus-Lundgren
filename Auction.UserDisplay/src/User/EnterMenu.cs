@@ -10,15 +10,12 @@ public class EnterMenu : IMenu
 		["2"] = new CreateUser()
 	};
 
-	public static User? ActiveUser { get; set; }
-
 	public void Show()
 	{
 		while (true)
 		{
 			Console.Clear();
 			Console.WriteLine("====Welcome to Markus Auction====\n");
-			Console.Write($"{(ActiveUser is not null ? $"\n{ActiveUser.Username}\n" : string.Empty)}");
 			foreach (var option in _options)
 			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");

@@ -8,13 +8,13 @@ public class CreateAuction : IMenuOption
 
 	public void Execute()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 		{
 			Helper.ReadAndPause("No user signed in");
 			return;
 		}
 
-		int id = Data.Auctions.Create(EnterMenu.ActiveUser.Id);
+		int id = Data.Auctions.Create(GlobalUser.User.Id);
 
 		ConsoleKey consoleKey;
 		do

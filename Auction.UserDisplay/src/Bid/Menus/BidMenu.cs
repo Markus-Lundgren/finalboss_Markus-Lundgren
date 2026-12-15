@@ -14,7 +14,7 @@ public class BidMenu : IMenu
 	public static Bid[] Bids = [];
 	public void Show()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 			return;
 		if (SelectAuction.Auction is null)
 			return;
@@ -54,7 +54,7 @@ public class BidMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					if (SelectAuction.Auction.SellerId == EnterMenu.ActiveUser.Id)
+					if (SelectAuction.Auction.SellerId == GlobalUser.User.Id)
 					{
 						Helper.ReadAndPause("You can't place a bid on your own auction.");
 						break;

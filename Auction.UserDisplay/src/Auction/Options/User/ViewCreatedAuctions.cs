@@ -6,7 +6,7 @@ public class ViewCreatedAuctions : IMenuOption
 
 	public void Execute()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;

@@ -8,12 +8,12 @@ public class RemoveFromWatchlist : IMenuOption
 
 	public void Execute()
 	{
-		if (EnterMenu.ActiveUser is null)
+		if (GlobalUser.User is null)
 			return;
 
 		Console.Clear();
 
-		Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(EnterMenu.ActiveUser.Id)];
+		Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(GlobalUser.User.Id)];
 
 		if (auctions.Length > 0)
 		{
@@ -38,7 +38,7 @@ public class RemoveFromWatchlist : IMenuOption
 			return;
 		}
 
-		Data.AuctionWatchList.Remove(auctionId, EnterMenu.ActiveUser.Id);
+		Data.AuctionWatchList.Remove(auctionId, GlobalUser.User.Id);
 		return;
 	}
 }

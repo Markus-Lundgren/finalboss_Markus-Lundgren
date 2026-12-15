@@ -11,11 +11,11 @@ public class MainMenu : IMenu
 	{
 		while (true)
 		{
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 			Console.Clear();
 			Console.WriteLine("====Main menu====\n");
-			Console.Write($"User: {(EnterMenu.ActiveUser is not null ? $"{EnterMenu.ActiveUser.Username}\n" : string.Empty)}");
+			Console.Write($"User: {(GlobalUser.User is not null ? $"{GlobalUser.User.Username}\n" : string.Empty)}");
 			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
 			{
@@ -39,7 +39,7 @@ public class MainMenu : IMenu
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
-					EnterMenu.ActiveUser = null;
+					GlobalUser.User = null;
 					return;
 				default:
 					break;

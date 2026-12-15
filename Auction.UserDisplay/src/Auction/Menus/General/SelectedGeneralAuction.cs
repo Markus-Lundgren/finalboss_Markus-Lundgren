@@ -14,7 +14,7 @@ public class SelectedGeneralAuction : IMenu
 		while (true)
 		{
 			Console.Clear();
-			if (EnterMenu.ActiveUser is null)
+			if (GlobalUser.User is null)
 				return;
 			if (SelectAuction.Auction is null)
 				return;

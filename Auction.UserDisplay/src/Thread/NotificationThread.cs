@@ -8,15 +8,13 @@ public class NotificationThread
 	{
 		while (true)
 		{
-			User? activeUser = EnterMenu.ActiveUser;
-
-			if (activeUser is null)
+			if (GlobalUser.User is null)
 			{
 				Thread.Sleep(1000);
 				continue;
 			}
 
-			int currentNot = Data.Notifications.GetAllForUser(activeUser.Id).Length;
+			int currentNot = Data.Notifications.GetAllForUser(GlobalUser.User.Id).Length;
 
 			if (_lastNotCount == -1)
 				_lastNotCount = currentNot;
