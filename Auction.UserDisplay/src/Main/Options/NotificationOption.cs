@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class NotificationOption : IMenuOption
 {
-	public string Description => $"Show notifications ({Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id).Count(n => !n.IsRead)})";
+	public string Label => $"Show notifications ({Data.Notifications.GetAllForUser(EnterMenu.ActiveUser.Id).Count(n => !n.IsRead)})";
 
 	public void Execute()
 	{

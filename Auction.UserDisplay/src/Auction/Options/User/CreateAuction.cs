@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class CreateAuction : IMenuOption
 {
-	public string Description => "Create new auction";
+	public string Label => "Create new auction";
 
 	public void Execute()
 	{

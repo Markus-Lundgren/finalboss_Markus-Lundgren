@@ -4,7 +4,7 @@ namespace Auction.UserDisplay;
 
 public class ShowAll : IMenuOption
 {
-	public string Description => "Show all notifications";
+	public string Label => "Show all notifications";
 
 	public void Execute()
 	{

@@ -2,6 +2,6 @@ namespace Auction.UserDisplay;
 
 public interface IMenuOption
 {
-	string Description { get; }
+	string Label { get; }
 	void Execute();
 }

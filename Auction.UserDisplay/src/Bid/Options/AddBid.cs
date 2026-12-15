@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class AddBid : IMenuOption
 {
-	public string Description => "Place bid";
+	public string Label => "Place bid";
 
 	public void Execute()
 	{

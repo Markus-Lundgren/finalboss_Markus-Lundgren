@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class EditMinimumPrice : IMenuOption
 {
-	public string Description => "Change minimum bid price";
+	public string Label => "Change minimum bid price";
 
 	public void Execute()
 	{

@@ -21,7 +21,7 @@ public class MainMenu : IMenu
 			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
 			{
-				Console.WriteLine($"{option.Key}. {option.Value.Description}");
+				Console.WriteLine($"{option.Key}. {option.Value.Label}");
 			}
 			Console.WriteLine("E. Sign out");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;

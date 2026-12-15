@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class Publish : IMenuOption
 {
-	public string Description => "Publish auction";
+	public string Label => "Publish auction";
 
 	public void Execute()
 	{

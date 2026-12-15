@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class EditDescription : IMenuOption
 {
-	public string Description => "Change description";
+	public string Label => "Change description";
 
 	public void Execute()
 	{

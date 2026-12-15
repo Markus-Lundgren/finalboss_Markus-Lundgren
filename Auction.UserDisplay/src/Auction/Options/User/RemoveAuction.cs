@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class RemoveAuction : IMenuOption
 {
-	public string Description => "Remove auction";
+	public string Label => "Remove auction";
 
 	public void Execute()
 	{

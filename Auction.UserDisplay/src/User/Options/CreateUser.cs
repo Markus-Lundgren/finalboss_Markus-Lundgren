@@ -3,7 +3,7 @@ namespace Auction.UserDisplay;
 using Auction.Core;
 public class CreateUser : IMenuOption
 {
-	public string Description => "Create account";
+	public string Label => "Create account";
 	public void Execute()
 	{
 		Console.WriteLine("===Create an account===");

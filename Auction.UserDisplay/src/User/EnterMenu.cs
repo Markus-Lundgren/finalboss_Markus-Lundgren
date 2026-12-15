@@ -21,7 +21,7 @@ public class EnterMenu : IMenu
 			Console.Write($"{(ActiveUser is not null ? $"\n{ActiveUser.Username}\n" : string.Empty)}");
 			foreach (var option in _options)
 			{
-				Console.WriteLine($"{option.Key}. {option.Value.Description}");
+				Console.WriteLine($"{option.Key}. {option.Value.Label}");
 			}
 			Console.WriteLine("E. Exit");
 

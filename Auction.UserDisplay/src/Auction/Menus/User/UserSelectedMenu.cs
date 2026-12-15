@@ -37,7 +37,7 @@ public class UserSelectedMenu : IMenu
 					continue;
 				if (SelectUserAuction.Auction.Item is not null && option.Key == "2")
 					continue;
-				Console.WriteLine($"{option.Key}. {option.Value.Description}");
+				Console.WriteLine($"{option.Key}. {option.Value.Label}");
 			}
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;

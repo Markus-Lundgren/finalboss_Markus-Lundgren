@@ -5,7 +5,7 @@ using Auction.Core;
 public class Login : IMenuOption
 {
 	private readonly IUserData _userData;
-	public string Description => "Sign in";
+	public string Label => "Sign in";
 	public Login(IUserData userData) => _userData = userData;
 
 	public Login() : this(new UserDataAdapter()) { }

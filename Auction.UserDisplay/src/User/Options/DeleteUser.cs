@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class DeleteUser : IMenuOption
 {
-	public string Description => "Delete account";
+	public string Label => "Delete account";
 
 	public void Execute()
 	{

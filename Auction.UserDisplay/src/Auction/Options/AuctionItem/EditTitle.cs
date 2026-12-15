@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class EditTitle : IMenuOption
 {
-	public string Description => "Change name";
+	public string Label => "Change name";
 
 	public void Execute()
 	{

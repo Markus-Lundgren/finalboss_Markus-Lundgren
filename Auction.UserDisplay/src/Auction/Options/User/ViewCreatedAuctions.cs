@@ -2,7 +2,7 @@ namespace Auction.UserDisplay;
 
 public class ViewCreatedAuctions : IMenuOption
 {
-	public string Description => "Show your auctions";
+	public string Label => "Show your auctions";
 
 	public void Execute()
 	{

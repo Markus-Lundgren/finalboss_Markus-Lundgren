@@ -5,7 +5,7 @@ using Auction.Core;
 // Select auction for bidding
 public class SelectAuction : IMenuOption
 {
-	public string Description => "Select auction";
+	public string Label => "Select auction";
 
 	public static Auction? Auction { get; set; }
 

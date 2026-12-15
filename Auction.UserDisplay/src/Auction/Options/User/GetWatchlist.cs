@@ -4,7 +4,7 @@ using Auction.Core;
 
 public class GetWatchlist : IMenuOption
 {
-	public string Description => "Show watchlist";
+	public string Label => "Show watchlist";
 
 	public void Execute()
 	{

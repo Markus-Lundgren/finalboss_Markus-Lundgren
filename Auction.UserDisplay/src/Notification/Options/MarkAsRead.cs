@@ -4,7 +4,7 @@ namespace Auction.UserDisplay;
 
 public class MarkAsRead : IMenuOption
 {
-	public string Description => "Mark all notifications as read";
+	public string Label => "Mark all notifications as read";
 
 	public void Execute()
 	{
