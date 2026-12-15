@@ -1,5 +1,3 @@
-using Auction.Core;
-
 namespace Auction.UserDisplay;
 
 public class ShowAll : IMenuOption

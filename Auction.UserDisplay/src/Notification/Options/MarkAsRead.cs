@@ -1,6 +1,6 @@
-using Auction.Core;
-
 namespace Auction.UserDisplay;
+
+using Auction.Core;
 
 public class MarkAsRead : IMenuOption
 {
