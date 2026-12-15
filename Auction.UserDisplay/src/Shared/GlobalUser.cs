@@ -1,7 +1,7 @@
 namespace Auction.UserDisplay;
 
 using Auction.Core;
-public static class Global
+public static class GlobalUser
 {
 	public static User? User { get; set; }
 }
