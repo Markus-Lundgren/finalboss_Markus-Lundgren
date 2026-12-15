@@ -6,8 +6,8 @@ public class UserWatchlistMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new RemoveFromWatchlist(),
-		["2"] = new SelectAuction()
+		["1"] = new SelectAuction(),
+		["2"] = new RemoveFromWatchlist()
 	};
 	public void Show()
 	{
@@ -47,6 +47,8 @@ public class UserWatchlistMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
+				case ConsoleKey.D2:
+				case ConsoleKey.NumPad2:
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
