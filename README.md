@@ -2,6 +2,18 @@
 
 [![SQL Visualizer](/DB_SCHEMA.png)](/DB_SCHEMA.png)
 
+## Short description
+This is a school project where I have created an auction system for the console.
+
+## Features
+- User creation
+- User login
+- - Password character replace with *
+- Menu flow
+- Auction creation, bidding, and removal
+- Live notification update
+- Live set auction status when sold or cancelled
+
 ## Timmy's Noter om Markus projekt
 ### Visa inte slutanvändaren om det är lösen eller username som failar vid inlosgg. 
 CWE-204
