@@ -18,10 +18,13 @@ public class PaymentMenu : IMenu
 			if (SelectWonAuction.Auction is null)
 				return;
 
-			SelectAuction.Auction = Data.Auctions.GetByAuctionId(SelectAuction.Auction.Id);
-			Console.WriteLine($"====Auction: {SelectAuction.Auction.Id}{(SelectAuction.Auction.Item is null ? "" : $" | {SelectAuction.Auction.Item.Name}")}====\n");
+			SelectAuction.Auction = Data.Auctions.GetByAuctionId(SelectWonAuction.Auction.Id);
+			Console.WriteLine($"====Auction: {SelectWonAuction.Auction.Id}{(SelectWonAuction.Auction.Item is null ? "" : $" | {SelectWonAuction.Auction.Item.Name}")}====\n");
 
-			Console.WriteLine(SelectAuction.Auction.Card());
+			// I will also display if user has paid already here
+			// In the option for payment, already paid for auctions can't have a new payment
+			// Note: Auction Id is unique in payment table
+			Console.WriteLine(SelectWonAuction.Auction.Card());
 
 			foreach (var option in _options)
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
