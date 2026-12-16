@@ -19,7 +19,9 @@ public class SelectWonAuction : IMenuOption
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
 			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(auctionId);
 		}
-		while (GlobalAuction.Auction is null || GlobalAuction.Auction.StatusId != 3);
+		while (GlobalAuction.Auction is null
+			|| GlobalAuction.Auction.StatusId != 3
+			|| GlobalUser.User.Id != Data.Bids.GetHighestForAuction(GlobalAuction.Auction.Id).UserId);
 
 		PaymentMenu menu = new();
 		menu.Show();
