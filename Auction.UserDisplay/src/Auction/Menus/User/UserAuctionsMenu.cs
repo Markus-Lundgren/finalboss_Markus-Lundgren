@@ -29,7 +29,7 @@ public class UserAuctionsMenu : IMenu
 				Console.WriteLine("----+--------------------------");
 				foreach (Auction a in Auctions)
 				{
-					Console.WriteLine($"{a.Id,-3} | {(a.Item is not null ? a.Item.Name : "No item added"),-25}");
+					Console.WriteLine($"{a.Id,-3} | {(a.Item is not null ? $"{a.Item.Name} ({((Status)a.StatusId).ToString()[0]})" : "No item added"),-25}");
 					Console.WriteLine("----+--------------------------");
 				}
 			}
