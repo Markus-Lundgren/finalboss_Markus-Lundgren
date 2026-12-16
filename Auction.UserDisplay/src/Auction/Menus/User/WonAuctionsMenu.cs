@@ -35,7 +35,7 @@ public class WonAuctionsMenu : IMenu
 				Console.WriteLine("----+--------------------------");
 				foreach (Auction a in _auctions)
 				{
-					Console.WriteLine($"{a.Id,-3} | {a.Item.Name,-25}");
+					Console.WriteLine($"{a.Id,-3} | {$"{a.Item.Name} ({(Data.Payments.GetByAuctionId(a.Id) is not null ? "P" : "U")})",-25}");
 					Console.WriteLine("----+--------------------------");
 				}
 			}
