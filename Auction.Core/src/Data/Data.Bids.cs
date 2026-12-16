@@ -63,7 +63,7 @@ public static partial class Data
 			return [.. db.Query<Bid>(query, new { Id = id })];
 		}
 
-		public static Bid? GetHighestForAuction(int id)
+		public static Bid? GetHighestForAuction(int auctionId)
 		{
 			using var db = GetDBConnection();
 			string query = """
@@ -75,7 +75,7 @@ public static partial class Data
 				LIMIT 1
 			""";
 
-			return db.QueryFirstOrDefault<Bid>(query, new { Id = id });
+			return db.QueryFirstOrDefault<Bid>(query, new { Id = auctionId });
 		}
 
 		public static void Remove(int auctionId)
