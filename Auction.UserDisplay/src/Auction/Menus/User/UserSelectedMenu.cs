@@ -37,16 +37,22 @@ public class UserSelectedMenu : IMenu
 					continue;
 				if (GlobalAuction.Auction.Item is not null && option.Key == "2")
 					continue;
+				if (GlobalAuction.Auction.StatusId == 3)
+					continue;
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
 			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
+
+			if (GlobalAuction.Auction.StatusId == 3 && key != ConsoleKey.E)
+				key = ConsoleKey.Z;
 
 			switch (key)
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					if (GlobalAuction.Auction.StatusId == 2)
+					if (GlobalAuction.Auction.StatusId == 2 || GlobalAuction.Auction.StatusId == 3)
 						break;
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
@@ -65,7 +71,7 @@ public class UserSelectedMenu : IMenu
 					break;
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
-					if (GlobalAuction.Auction.StatusId == 2)
+					if (GlobalAuction.Auction.StatusId == 2 || GlobalAuction.Auction.StatusId == 3)
 						break;
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
