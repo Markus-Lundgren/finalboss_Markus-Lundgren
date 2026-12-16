@@ -16,11 +16,12 @@ public class WonAuctionsMenu : IMenu
 		while (true)
 		{
 			Console.Clear();
+			_auctions.Clear();
+
 			Console.WriteLine("====Your won auctions====\n");
 
 			if (GlobalUser.User is null)
 				return;
-
 
 			foreach (Auction a in
 				Data.Users.GetAllParticipatedAuctions(GlobalUser.User.Id).Where(a => a.StatusId == 3))
