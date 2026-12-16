@@ -23,8 +23,7 @@ public class SelectWonAuction : IMenuOption
 		}
 		while (Auction is null || Auction.StatusId != 3);
 
-		// Later route to new payment menu
-		SelectedGeneralAuction s = new();
-		s.Show();
+		PaymentMenu menu = new();
+		menu.Show();
 	}
 }
