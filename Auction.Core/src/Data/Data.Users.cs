@@ -175,9 +175,9 @@ public static partial class Data
 		/// <summary>
 		/// Fetch all auctions a user has participated in
 		/// </summary>
-		/// <param name="id"></param>
+		/// <param name="userId"></param>
 		/// <returns>Array of all auctions</returns>
-		public static Auction[] GetAllParticipatedAuctions(int id)
+		public static Auction[] GetAllParticipatedAuctions(int userId)
 		{
 			using var db = GetDBConnection();
 			string query = """
@@ -200,7 +200,7 @@ public static partial class Data
 					}
 					return currentAuction;
 				}
-				, new { UserId = id },
+				, new { UserId = userId },
 				splitOn: "AuctionId, Id");
 
 			return [.. uniqueAuctionDict.Values];
