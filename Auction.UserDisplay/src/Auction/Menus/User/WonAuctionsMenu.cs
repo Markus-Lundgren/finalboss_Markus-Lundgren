@@ -6,10 +6,10 @@ public class WonAuctionsMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-		["1"] = new SelectAuction()
+		["1"] = new SelectWonAuction()
 	};
 
-	private List<Auction> _auctions;
+	private List<Auction> _auctions = [];
 	public void Show()
 	{
 
@@ -23,7 +23,7 @@ public class WonAuctionsMenu : IMenu
 
 
 			foreach (Auction a in
-				Data.Users.GetAllParticipatedAuctions(GlobalUser.User.Id).Where(a => a.EndTime > DateTime.Today))
+				Data.Users.GetAllParticipatedAuctions(GlobalUser.User.Id).Where(a => a.StatusId == 3))
 			{
 				if (Data.Bids.GetHighestForAuction(a.Id).UserId == GlobalUser.User.Id)
 					_auctions.Add(a);
