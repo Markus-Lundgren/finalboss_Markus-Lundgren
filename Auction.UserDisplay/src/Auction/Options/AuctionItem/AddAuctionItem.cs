@@ -45,22 +45,17 @@ public class AddAuctionItem : IMenuOption
 		if (categories.Length > 0)
 		{
 			foreach (Category c in categories)
-			{
 				Console.WriteLine($"{c.Id}. {c.Name} {(c.ParentId is not null ? $"Parent Id: {c.ParentId}" : "")}");
-			}
+
 			int categoryId;
 			do
-			{
 				categoryId = Helper.ValidateIntInput("Enter category id: ");
-			}
 			while (categoryId < 1 || categoryId > categories.Length);
 
 			item.CategoryId = categoryId;
 		}
 		else
-		{
 			Helper.ReadAndPause("No categories exists");
-		}
 
 		ConsoleKey key;
 		do
@@ -71,9 +66,7 @@ public class AddAuctionItem : IMenuOption
 		while (key != ConsoleKey.Y && key != ConsoleKey.N);
 
 		if (key == ConsoleKey.Y)
-		{
 			item.BuyNowPrice = Helper.ValidateDecimalInput("Enter buy out price: ");
-		}
 
 		Data.AuctionItems.Create(item);
 	}

@@ -14,6 +14,7 @@ public class ViewAuction : IMenu
 		{
 			if (GlobalUser.User is null)
 				return;
+
 			Console.Clear();
 			Console.WriteLine($"====All auctions====\n");
 
@@ -30,14 +31,11 @@ public class ViewAuction : IMenu
 				}
 			}
 			else
-			{
 				Helper.ReadAndPause("There are no ongoing auctions!");
-			}
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

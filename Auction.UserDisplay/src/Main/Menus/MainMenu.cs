@@ -19,9 +19,8 @@ public class MainMenu : IMenu
 			Console.Write($"User: {(GlobalUser.User is not null ? $"{GlobalUser.User.Username}\n" : string.Empty)}");
 			Console.WriteLine("1. Auctions");
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Sign out");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

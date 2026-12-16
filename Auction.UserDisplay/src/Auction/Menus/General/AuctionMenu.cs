@@ -16,10 +16,10 @@ public class AuctionMenu : IMenu
 			Console.Clear();
 			Console.WriteLine("====Auction menu====\n");
 			Console.WriteLine("1. Show active auctions");
+
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

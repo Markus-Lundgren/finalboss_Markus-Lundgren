@@ -36,17 +36,15 @@ public class BidMenu : IMenu
 				foreach (Bid b in Bids.Reverse())
 				{
 					User? u = Data.Users.GetById(b.UserId);
+
 					if (u is not null)
-					{
 						Console.WriteLine($"User: {u.Username} | Amount: {b.Amount}kr");
-					}
 				}
 			}
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

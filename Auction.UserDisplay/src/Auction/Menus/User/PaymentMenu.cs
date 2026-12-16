@@ -17,15 +17,15 @@ public class PaymentMenu : IMenu
 				return;
 			if (SelectWonAuction.Auction is null)
 				return;
+
 			SelectAuction.Auction = Data.Auctions.GetByAuctionId(SelectAuction.Auction.Id);
 			Console.WriteLine($"====Auction: {SelectAuction.Auction.Id}{(SelectAuction.Auction.Item is null ? "" : $" | {SelectAuction.Auction.Item.Name}")}====\n");
 
 			Console.WriteLine(SelectAuction.Auction.Card());
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

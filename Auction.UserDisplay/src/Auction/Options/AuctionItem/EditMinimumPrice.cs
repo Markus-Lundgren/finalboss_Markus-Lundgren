@@ -28,7 +28,8 @@ public class EditMinimumPrice : IMenuOption
 
 		decimal minimum;
 
-		do minimum = Helper.ValidateDecimalInput("Enter new minimum bid price: ");
+		do
+			minimum = Helper.ValidateDecimalInput("Enter new minimum bid price: ");
 		while (minimum < 0);
 
 		Data.AuctionItems.UpdateMinimumPrice(SelectUserAuction.Auction.Id, minimum);

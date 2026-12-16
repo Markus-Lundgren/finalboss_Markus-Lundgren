@@ -48,9 +48,8 @@ public class RemoveAuction : IMenuOption
 		User[] users = Data.AuctionWatchList.GetAllUsersForAuction(auction.Id);
 		if (users.Length == 0)
 			return;
+
 		foreach (User u in users)
-		{
 			Data.Notifications.Add(auction.Id, u.Id, $"Auction: {auction.Item.Name} by {auction.User.Username} has been removed");
-		}
 	}
 }

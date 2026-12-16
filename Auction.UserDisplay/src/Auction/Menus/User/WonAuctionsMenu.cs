@@ -23,8 +23,7 @@ public class WonAuctionsMenu : IMenu
 			if (GlobalUser.User is null)
 				return;
 
-			foreach (Auction a in
-				Data.Users.GetAllParticipatedAuctions(GlobalUser.User.Id).Where(a => a.StatusId == 3))
+			foreach (Auction a in Data.Users.GetAllParticipatedAuctions(GlobalUser.User.Id).Where(a => a.StatusId == 3))
 			{
 				if (Data.Bids.GetHighestForAuction(a.Id).UserId == GlobalUser.User.Id)
 					_auctions.Add(a);
@@ -41,14 +40,11 @@ public class WonAuctionsMenu : IMenu
 				}
 			}
 			else
-			{
 				Helper.ReadAndPause("You have not won any auctions!");
-			}
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

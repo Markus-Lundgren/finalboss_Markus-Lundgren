@@ -16,10 +16,10 @@ public class EnterMenu : IMenu
 		{
 			Console.Clear();
 			Console.WriteLine("====Welcome to Markus Auction====\n");
+
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Exit");
 
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;

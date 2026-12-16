@@ -18,9 +18,8 @@ public class SelectUserAuction : IMenuOption
 
 		int auctionId;
 		do
-		{
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
-		}
+
 		while (!UserAuctionsMenu.Auctions.Any(a => a.Id == auctionId));
 
 		Auction = Data.Auctions.GetByAuctionId(auctionId);

@@ -33,12 +33,12 @@ public class Publish : IMenuOption
 			Helper.ReadAndPause("No item is added for this auction!");
 			return;
 		}
+
 		int days;
 		do
-		{
 			Console.Write("Enter days to publish (1-31): ");
-		}
 		while (!int.TryParse(Console.ReadLine(), out days) || days < 1 || days > 31);
+
 		DateTime endDate = DateTime.Now.AddDays(days);
 
 		SelectUserAuction.Auction.CreationDate = DateTime.Now;

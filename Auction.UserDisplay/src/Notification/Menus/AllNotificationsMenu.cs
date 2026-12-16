@@ -14,6 +14,7 @@ public class AllNotificationsMenu : IMenu
 		{
 			if (GlobalUser.User is null)
 				return;
+
 			Console.Clear();
 			Console.WriteLine("====All Notifications====\n");
 			Console.Write($"User: {(GlobalUser.User is not null ? $"{GlobalUser.User.Username}\n" : string.Empty)}");
@@ -28,9 +29,8 @@ public class AllNotificationsMenu : IMenu
 			}
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 

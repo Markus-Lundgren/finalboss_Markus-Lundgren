@@ -13,6 +13,4 @@ public class User
 	//Info about person behind username
 	public string? SSN { get; set; }
 	public string? Adress { get; set; }
-
-	public List<Auction> AuctionWatchList = [];
 }

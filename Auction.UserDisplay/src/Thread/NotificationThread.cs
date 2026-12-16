@@ -20,9 +20,8 @@ public class NotificationThread
 				_lastNotCount = currentNot;
 
 			if (_lastNotCount < currentNot)
-			{
 				Helper.ReadAndPause("You have a new notification!");
-			}
+
 			_lastNotCount = currentNot;
 			Thread.Sleep(2500);
 		}

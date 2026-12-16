@@ -19,27 +19,22 @@ public class UserWatchlistMenu : IMenu
 			Console.Clear();
 			Console.WriteLine("====Your watchlist====\n");
 
-
 			Auction[] auctions = [.. Data.AuctionWatchList.GetAllForUser(GlobalUser.User.Id)];
 
 			if (auctions.Length > 0)
 			{
 				Console.WriteLine($"{"Id",-3} | {"Item",-25} | {"Seller",-20}");
 				Console.WriteLine("----+---------------------------+---------------");
+
 				foreach (Auction a in auctions)
-				{
 					Console.WriteLine($"{a.Id,-3} | {$"{(a.Item is not null ? a.Item.Name : "Deleted auction")}{(a.StatusId != 2 ? $" ({((Status)a.StatusId).ToString()[0]})" : "")}",-25} | {a.User!.Username,-20}");
-				}
 			}
 			else
-			{
 				Console.WriteLine("Your watchlist is empty!");
-			}
 
 			foreach (var option in _options)
-			{
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
-			}
+
 			Console.WriteLine("E. Go back");
 			ConsoleKey key = Console.ReadKey(intercept: true).Key;
 
