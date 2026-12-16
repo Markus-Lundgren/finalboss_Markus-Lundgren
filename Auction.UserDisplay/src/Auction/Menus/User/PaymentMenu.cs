@@ -6,7 +6,7 @@ public class PaymentMenu : IMenu
 {
 	private readonly Dictionary<string, IMenuOption> _options = new()
 	{
-
+		["1"] = new PayOption()
 	};
 	public void Show()
 	{
@@ -21,9 +21,6 @@ public class PaymentMenu : IMenu
 			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(GlobalAuction.Auction.Id);
 			Console.WriteLine($"====Auction: {GlobalAuction.Auction.Id}{(GlobalAuction.Auction.Item is null ? "" : $" | {GlobalAuction.Auction.Item.Name}")}====\n");
 
-			// I will also display if user has paid already here
-			// In the option for payment, already paid for auctions can't have a new payment
-			// Note: Auction Id is unique in payment table
 			Console.WriteLine(GlobalAuction.Auction.Card());
 
 			foreach (var option in _options)
