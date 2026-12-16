@@ -6,8 +6,6 @@ public class SelectUserAuction : IMenuOption
 {
 	public string Label => "Select auction";
 
-	public static Auction? Auction { get; set; }
-
 	public void Execute()
 	{
 		if (GlobalUser.User is null)
@@ -22,7 +20,7 @@ public class SelectUserAuction : IMenuOption
 
 		while (!UserAuctionsMenu.Auctions.Any(a => a.Id == auctionId));
 
-		Auction = Data.Auctions.GetByAuctionId(auctionId);
+		GlobalAuction.Auction = Data.Auctions.GetByAuctionId(auctionId);
 
 		UserSelectedMenu s = new();
 		s.Show();

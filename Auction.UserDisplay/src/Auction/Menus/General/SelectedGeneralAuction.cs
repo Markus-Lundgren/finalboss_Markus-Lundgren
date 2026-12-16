@@ -16,13 +16,13 @@ public class SelectedGeneralAuction : IMenu
 			Console.Clear();
 			if (GlobalUser.User is null)
 				return;
-			if (SelectAuction.Auction is null)
+			if (GlobalAuction.Auction is null)
 				return;
 
-			SelectAuction.Auction = Data.Auctions.GetByAuctionId(SelectAuction.Auction.Id);
-			Console.WriteLine($"====Auction: {SelectAuction.Auction.Id}{(SelectAuction.Auction.Item is null ? "" : $" | {SelectAuction.Auction.Item.Name}")}====\n");
+			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(GlobalAuction.Auction.Id);
+			Console.WriteLine($"====Auction: {GlobalAuction.Auction.Id}{(GlobalAuction.Auction.Item is null ? "" : $" | {GlobalAuction.Auction.Item.Name}")}====\n");
 
-			Console.WriteLine(SelectAuction.Auction.Card());
+			Console.WriteLine(GlobalAuction.Auction.Card());
 
 			foreach (var option in _options)
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
@@ -39,7 +39,7 @@ public class SelectedGeneralAuction : IMenu
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
-					SelectAuction.Auction = null;
+					GlobalAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");

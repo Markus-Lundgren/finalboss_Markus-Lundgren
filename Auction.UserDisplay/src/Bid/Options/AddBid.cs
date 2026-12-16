@@ -11,16 +11,16 @@ public class AddBid : IMenuOption
 		decimal highestBid = BidMenu.Bids.Length == 0 ? 0 : BidMenu.Bids.Max(b => b.Amount);
 		decimal amount;
 
-		if (SelectAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 			return;
 
-		if (SelectAuction.Auction.StatusId != 2)
+		if (GlobalAuction.Auction.StatusId != 2)
 		{
 			Helper.ReadAndPause("Can't bid on an auction that is not ongoing!");
 			return;
 		}
 
-		if (SelectAuction.Auction.EndTime < DateTime.Now)
+		if (GlobalAuction.Auction.EndTime < DateTime.Now)
 		{
 			Helper.ReadAndPause("Can't place a bid! The auction is closed");
 			return;
@@ -47,12 +47,12 @@ public class AddBid : IMenuOption
 			break;
 		}
 		// Store bid list before placing bid, prevent error with multiple bids at smae time
-		Bid[] bids = Data.Bids.GetAllForAuction(SelectAuction.Auction.Id);
+		Bid[] bids = Data.Bids.GetAllForAuction(GlobalAuction.Auction.Id);
 
 		Bid bid = new()
 		{
 			Amount = amount,
-			AuctionId = SelectAuction.Auction.Id,
+			AuctionId = GlobalAuction.Auction.Id,
 			BidDate = DateTime.Now,
 			UserId = GlobalUser.User!.Id
 		};
@@ -63,13 +63,13 @@ public class AddBid : IMenuOption
 			Helper.ReadAndPause(r.Message);
 			return;
 		}
-		Data.Notifications.Add(bid.AuctionId, SelectAuction.Auction.SellerId,
-			$"{GlobalUser.User.Username} placed a bid with {bid.Amount}kr on your auction: {SelectAuction.Auction.Item.Name}");
+		Data.Notifications.Add(bid.AuctionId, GlobalAuction.Auction.SellerId,
+			$"{GlobalUser.User.Username} placed a bid with {bid.Amount}kr on your auction: {GlobalAuction.Auction.Item.Name}");
 
 		if (bids.Length >= 1)
 		{
 			Bid b = bids[^1];
-			Data.Notifications.Add(b.AuctionId, b.UserId, $"Someone has placed a higher bid on auction: {SelectAuction.Auction.Item.Name}");
+			Data.Notifications.Add(b.AuctionId, b.UserId, $"Someone has placed a higher bid on auction: {GlobalAuction.Auction.Item.Name}");
 		}
 
 	}

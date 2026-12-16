@@ -15,16 +15,16 @@ public class PaymentMenu : IMenu
 			Console.Clear();
 			if (GlobalUser.User is null)
 				return;
-			if (SelectWonAuction.Auction is null)
+			if (GlobalAuction.Auction is null)
 				return;
 
-			SelectAuction.Auction = Data.Auctions.GetByAuctionId(SelectWonAuction.Auction.Id);
-			Console.WriteLine($"====Auction: {SelectWonAuction.Auction.Id}{(SelectWonAuction.Auction.Item is null ? "" : $" | {SelectWonAuction.Auction.Item.Name}")}====\n");
+			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(GlobalAuction.Auction.Id);
+			Console.WriteLine($"====Auction: {GlobalAuction.Auction.Id}{(GlobalAuction.Auction.Item is null ? "" : $" | {GlobalAuction.Auction.Item.Name}")}====\n");
 
 			// I will also display if user has paid already here
 			// In the option for payment, already paid for auctions can't have a new payment
 			// Note: Auction Id is unique in payment table
-			Console.WriteLine(SelectWonAuction.Auction.Card());
+			Console.WriteLine(GlobalAuction.Auction.Card());
 
 			foreach (var option in _options)
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
@@ -39,7 +39,7 @@ public class PaymentMenu : IMenu
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
-					SelectAuction.Auction = null;
+					GlobalAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");

@@ -7,8 +7,6 @@ public class SelectAuction : IMenuOption
 {
 	public string Label => "Select auction";
 
-	public static Auction? Auction { get; set; }
-
 	public void Execute()
 	{
 		if (GlobalUser.User is null)
@@ -21,9 +19,9 @@ public class SelectAuction : IMenuOption
 		do
 		{
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
-			Auction = Data.Auctions.GetByAuctionId(auctionId);
+			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(auctionId);
 		}
-		while (Auction is null || Auction.StatusId != 2);
+		while (GlobalAuction.Auction is null || GlobalAuction.Auction.StatusId != 2);
 
 		SelectedGeneralAuction s = new();
 		s.Show();

@@ -13,22 +13,22 @@ public class Publish : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
-		if (SelectUserAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 2)
+		if (GlobalAuction.Auction.StatusId == 2)
 		{
 			Helper.ReadAndPause("This auction is already published!");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 3)
+		if (GlobalAuction.Auction.StatusId == 3)
 		{
 			Helper.ReadAndPause("This auction is sold!");
 			return;
 		}
-		if (SelectUserAuction.Auction.Item is null)
+		if (GlobalAuction.Auction.Item is null)
 		{
 			Helper.ReadAndPause("No item is added for this auction!");
 			return;
@@ -41,8 +41,8 @@ public class Publish : IMenuOption
 
 		DateTime endDate = DateTime.Now.AddDays(days);
 
-		SelectUserAuction.Auction.CreationDate = DateTime.Now;
-		SelectUserAuction.Auction.EndTime = endDate;
-		Data.Auctions.Publish(SelectUserAuction.Auction.Id, endDate);
+		GlobalAuction.Auction.CreationDate = DateTime.Now;
+		GlobalAuction.Auction.EndTime = endDate;
+		Data.Auctions.Publish(GlobalAuction.Auction.Id, endDate);
 	}
 }

@@ -46,7 +46,7 @@ public class ViewAuction : IMenu
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
-					SelectUserAuction.Auction = null;
+					GlobalAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");

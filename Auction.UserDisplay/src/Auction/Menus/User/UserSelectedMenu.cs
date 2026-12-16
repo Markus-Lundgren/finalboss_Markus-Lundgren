@@ -20,22 +20,22 @@ public class UserSelectedMenu : IMenu
 	{
 		if (GlobalUser.User is null)
 			return;
-		if (SelectUserAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 			return;
 
 		while (true)
 		{
 			Console.Clear();
-			SelectUserAuction.Auction = Data.Auctions.GetByAuctionId(SelectUserAuction.Auction.Id);
-			Console.WriteLine($"====Auction: {SelectUserAuction.Auction.Id}{(SelectUserAuction.Auction.Item is null ? "" : $" | {SelectUserAuction.Auction.Item.Name}")}====\n");
+			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(GlobalAuction.Auction.Id);
+			Console.WriteLine($"====Auction: {GlobalAuction.Auction.Id}{(GlobalAuction.Auction.Item is null ? "" : $" | {GlobalAuction.Auction.Item.Name}")}====\n");
 
-			Console.WriteLine(SelectUserAuction.Auction.Card());
+			Console.WriteLine(GlobalAuction.Auction.Card());
 
 			foreach (var option in _options)
 			{
-				if (SelectUserAuction.Auction.StatusId == 2 && (option.Key == "1" || option.Key == "3"))
+				if (GlobalAuction.Auction.StatusId == 2 && (option.Key == "1" || option.Key == "3"))
 					continue;
-				if (SelectUserAuction.Auction.Item is not null && option.Key == "2")
+				if (GlobalAuction.Auction.Item is not null && option.Key == "2")
 					continue;
 				Console.WriteLine($"{option.Key}. {option.Value.Label}");
 			}
@@ -46,13 +46,13 @@ public class UserSelectedMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					if (SelectUserAuction.Auction.StatusId == 2)
+					if (GlobalAuction.Auction.StatusId == 2)
 						break;
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.D2:
 				case ConsoleKey.NumPad2:
-					if (SelectUserAuction.Auction.Item is not null)
+					if (GlobalAuction.Auction.Item is not null)
 						break;
 					_options.TryGetValue("2", out IMenuOption? add);
 					if (add is null)
@@ -61,11 +61,11 @@ public class UserSelectedMenu : IMenu
 						break;
 					}
 					if (add is AddAuctionItem addItem)
-						addItem.Execute(SelectUserAuction.Auction.Id);
+						addItem.Execute(GlobalAuction.Auction.Id);
 					break;
 				case ConsoleKey.D3:
 				case ConsoleKey.NumPad3:
-					if (SelectUserAuction.Auction.StatusId == 2)
+					if (GlobalAuction.Auction.StatusId == 2)
 						break;
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
@@ -78,7 +78,7 @@ public class UserSelectedMenu : IMenu
 					Helper.ExecuteOption(key.ToString()[^1..], _options);
 					break;
 				case ConsoleKey.E:
-					SelectUserAuction.Auction = null;
+					GlobalAuction.Auction = null;
 					return;
 				default:
 					Helper.ReadAndPause("Not an option!");

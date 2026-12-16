@@ -13,18 +13,18 @@ public class EditMinimumPrice : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
-		if (SelectUserAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
-		if (SelectUserAuction.Auction.Item is null)
+		if (GlobalAuction.Auction.Item is null)
 		{
 			Helper.ReadAndPause("No item added for this auction!");
 			return;
 		}
 
-		Console.WriteLine($"Current minimum bid price: {SelectUserAuction.Auction.Item.MinimumBid}");
+		Console.WriteLine($"Current minimum bid price: {GlobalAuction.Auction.Item.MinimumBid}");
 
 		decimal minimum;
 
@@ -32,6 +32,6 @@ public class EditMinimumPrice : IMenuOption
 			minimum = Helper.ValidateDecimalInput("Enter new minimum bid price: ");
 		while (minimum < 0);
 
-		Data.AuctionItems.UpdateMinimumPrice(SelectUserAuction.Auction.Id, minimum);
+		Data.AuctionItems.UpdateMinimumPrice(GlobalAuction.Auction.Id, minimum);
 	}
 }

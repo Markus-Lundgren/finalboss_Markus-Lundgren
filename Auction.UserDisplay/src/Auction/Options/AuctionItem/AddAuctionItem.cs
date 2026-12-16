@@ -16,7 +16,7 @@ public class AddAuctionItem : IMenuOption
 	}
 	public void Execute()
 	{
-		if (SelectUserAuction.Auction is not null && SelectUserAuction.Auction.Item is not null)
+		if (GlobalAuction.Auction is not null && GlobalAuction.Auction.Item is not null)
 		{
 			Helper.ReadAndPause("An item is already added for this auction");
 			return;

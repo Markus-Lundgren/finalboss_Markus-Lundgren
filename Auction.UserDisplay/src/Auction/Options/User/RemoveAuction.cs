@@ -14,7 +14,7 @@ public class RemoveAuction : IMenuOption
 			return;
 		}
 
-		Auction? auction = SelectUserAuction.Auction;
+		Auction? auction = GlobalAuction.Auction;
 
 		if (auction is null)
 		{

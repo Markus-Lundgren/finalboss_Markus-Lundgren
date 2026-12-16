@@ -16,10 +16,10 @@ public class BidMenu : IMenu
 	{
 		if (GlobalUser.User is null)
 			return;
-		if (SelectAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 			return;
 
-		Auction auction = SelectAuction.Auction;
+		Auction auction = GlobalAuction.Auction;
 
 		while (true)
 		{
@@ -52,7 +52,7 @@ public class BidMenu : IMenu
 			{
 				case ConsoleKey.D1:
 				case ConsoleKey.NumPad1:
-					if (SelectAuction.Auction.SellerId == GlobalUser.User.Id)
+					if (GlobalAuction.Auction.SellerId == GlobalUser.User.Id)
 					{
 						Helper.ReadAndPause("You can't place a bid on your own auction.");
 						break;

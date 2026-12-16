@@ -13,25 +13,25 @@ public class EditTitle : IMenuOption
 			Helper.ReadAndPause("Something went wrong! No user is signed in");
 			return;
 		}
-		if (SelectUserAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 		{
 			Helper.ReadAndPause("Something went wrong! No auction is selected");
 			return;
 		}
-		if (SelectUserAuction.Auction.StatusId == 2)
+		if (GlobalAuction.Auction.StatusId == 2)
 		{
 			Helper.ReadAndPause("Can't change the name of a published auction!");
 			return;
 		}
-		if (SelectUserAuction.Auction.Item is null)
+		if (GlobalAuction.Auction.Item is null)
 		{
 			Helper.ReadAndPause("No item added for this auction!");
 			return;
 		}
 
-		Console.WriteLine($"Current name: {SelectUserAuction.Auction.Item.Name}");
+		Console.WriteLine($"Current name: {GlobalAuction.Auction.Item.Name}");
 
 		string name = Helper.ValidateStringInput("Enter new title: ");
-		Data.AuctionItems.UpdateName(SelectUserAuction.Auction.Id, name);
+		Data.AuctionItems.UpdateName(GlobalAuction.Auction.Id, name);
 	}
 }

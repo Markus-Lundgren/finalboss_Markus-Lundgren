@@ -6,7 +6,7 @@ public class ShowBids : IMenuOption
 
 	public void Execute()
 	{
-		if (SelectAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 			return;
 
 		BidMenu b = new();

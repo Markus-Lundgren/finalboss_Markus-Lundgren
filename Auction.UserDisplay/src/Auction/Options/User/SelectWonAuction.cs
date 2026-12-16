@@ -5,8 +5,6 @@ public class SelectWonAuction : IMenuOption
 {
 	public string Label => "Select won auction";
 
-	public static Auction? Auction { get; set; }
-
 	public void Execute()
 	{
 		if (GlobalUser.User is null)
@@ -19,9 +17,9 @@ public class SelectWonAuction : IMenuOption
 		do
 		{
 			auctionId = Helper.ValidateIntInput("Enter auction id: ");
-			Auction = Data.Auctions.GetByAuctionId(auctionId);
+			GlobalAuction.Auction = Data.Auctions.GetByAuctionId(auctionId);
 		}
-		while (Auction is null || Auction.StatusId != 3);
+		while (GlobalAuction.Auction is null || GlobalAuction.Auction.StatusId != 3);
 
 		PaymentMenu menu = new();
 		menu.Show();

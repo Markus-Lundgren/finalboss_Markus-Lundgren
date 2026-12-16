@@ -8,18 +8,18 @@ public class AddToWatchlist : IMenuOption
 
 	public void Execute()
 	{
-		if (SelectAuction.Auction is null)
+		if (GlobalAuction.Auction is null)
 			return;
 		if (GlobalUser.User is null)
 			return;
 
-		if (SelectAuction.Auction.SellerId == GlobalUser.User.Id)
+		if (GlobalAuction.Auction.SellerId == GlobalUser.User.Id)
 		{
 			Helper.ReadAndPause("Can't add your own auction to your watchlist");
 			return;
 		}
 
-		Response r = Data.AuctionWatchList.Add(SelectAuction.Auction.Id, GlobalUser.User.Id);
+		Response r = Data.AuctionWatchList.Add(GlobalAuction.Auction.Id, GlobalUser.User.Id);
 		if (r.Code == 1)
 			Helper.ReadAndPause(r.Message);
 		return;
