@@ -50,8 +50,8 @@ public static partial class Data
 			using var db = GetDBConnection();
 			int affectedRows = db.Execute("UPDATE Payment SET PaidAt = @Paid", new { Paid = DateTime.Now });
 			if (affectedRows < 1)
-				return new(1, "No payment with that id exists");
-			return new(0, null);
+				return new(1, false, "No payment with that id exists");
+			return new(0, true, null);
 		}
 	}
 }

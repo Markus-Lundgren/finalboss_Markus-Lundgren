@@ -23,20 +23,20 @@ public static partial class Data
 			try
 			{
 				if (db.Execute(query, new { bid.AuctionId, bid.UserId, bid.Amount, bid.BidDate }) < 1)
-					return new(1, "Bid amount is too low");
+					return new(1, false, "Bid amount is too low");
 			}
 			// https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1400-to-1499/e1452
 			// Cannot add or update a child row: a foreign key constraint fails
 			// If Auction does not exist, cannot add bid
 			catch (MySqlException e) when (e.Number == 1452)
 			{
-				return new(1, "Auction does not exist");
+				return new(1, false, "Auction does not exist");
 			}
 			catch (Exception)
 			{
-				return new(1, "Something went wrong");
+				return new(1, false, "Something went wrong");
 			}
-			return new(0, null);
+			return new(0, true, null);
 		}
 		public static Bid[] GetAllForAuction(int id)
 		{

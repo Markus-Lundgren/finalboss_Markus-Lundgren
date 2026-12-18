@@ -60,7 +60,7 @@ public static partial class Data
 					user.Adress,
 					user.SSN
 				});
-				return new(0, id.ToString());
+				return new(0, true, id.ToString());
 			}
 			// https://mariadb.com/docs/server/reference/error-codes/mariadb-error-codes-1000-to-1099/e1062
 			// Duplicate entry for key
@@ -72,16 +72,16 @@ public static partial class Data
 				string findConflict = "SELECT * FROM User WHERE Username = @Username OR Email = @Email OR SSN = @SSN";
 				User[] u = [.. db.Query<User>(findConflict, new { user.Username, user.Email, user.SSN })];
 				if (u is null)
-					return new(1, "Something went wrong when trying to find conflict.");
+					return new(1, false, "Something went wrong when trying to find conflict.");
 
 				if (u.Any(u => u.Username == user.Username && !u.IsDeleted))
-					return new(1, $"{user.Username} is already used.");
+					return new(1, false, $"{user.Username} is already used.");
 				if (u.Any(u => u.Email == user.Email && !u.IsDeleted))
-					return new(1, $"{user.Email} is already registered to another account.");
+					return new(1, false, $"{user.Email} is already registered to another account.");
 				if (u.Any(u => u.SSN == user.SSN && !u.IsDeleted))
-					return new(1, $"There is already an account registered for this person.");
+					return new(1, false, $"There is already an account registered for this person.");
 				// To satisfy return conditions
-				return new(1, "A conflicting account already exists");
+				return new(1, false, "A conflicting account already exists");
 			}
 		}
 
@@ -98,12 +98,12 @@ public static partial class Data
 			user = db.QueryFirstOrDefault<User>(query, new { Email = email });
 
 			if (user is null || user.IsDeleted || !BCrypt.Verify(password, user.Password))
-				return new(1, "Email or password is wrong!");
+				return new(1, false, "Email or password is wrong!");
 
 			if (user.IsSuspended)
-				return new(1, $"{user.Username} | Your account is suspended.");
+				return new(1, false, $"{user.Username} | Your account is suspended.");
 
-			return new(0, null);
+			return new(0, true, null);
 		}
 		///<summary>Delete a user (soft). </summary>
 		public static Response Delete(User user)
@@ -120,9 +120,9 @@ public static partial class Data
 			""";
 
 			if (db.Execute(query, new { Id = user.Id }) < 1)
-				return new(1, "Something went wrong when trying to delete user.");
+				return new(1, false, "Something went wrong when trying to delete user.");
 
-			return new(0, null);
+			return new(0, true, null);
 		}
 		///<summary>Suspend a user with ID, to be used in admin panel</summary>
 		public static Response Suspend(int id)
@@ -136,9 +136,9 @@ public static partial class Data
 			""";
 
 			if (db.Execute(query, new { Id = id }) < 1)
-				return new(1, "Something went wrong when trying to suspend user.");
+				return new(1, false, "Something went wrong when trying to suspend user.");
 
-			return new(0, null);
+			return new(0, true, null);
 		}
 
 		/// <summary>

@@ -23,10 +23,10 @@ public static partial class Data
 				item.BuyNowPrice
 			});
 			if (rows < 1)
-				return new(1, "Could not insert auction item into database");
+				return new(1, false, "Could not insert auction item into database");
 
 			UpdateDate(item.AuctionId);
-			return new(0, null);
+			return new(0, true, null);
 		}
 
 		public static Response UpdateDescription(int id, string description)
@@ -39,7 +39,7 @@ public static partial class Data
 			""";
 			db.Execute(query, new { Description = description, Id = id });
 			UpdateDate(id);
-			return new(0, null);
+			return new(0, true, null);
 		}
 
 		public static Response UpdateName(int id, string name)
@@ -52,7 +52,7 @@ public static partial class Data
 			""";
 			db.Execute(query, new { Name = name, Id = id });
 			UpdateDate(id);
-			return new(0, null);
+			return new(0, true, null);
 		}
 		public static Response UpdateMinimumPrice(int id, decimal price)
 		{
@@ -64,7 +64,7 @@ public static partial class Data
 			""";
 			db.Execute(query, new { Price = price, Id = id });
 			UpdateDate(id);
-			return new(0, null);
+			return new(0, true, null);
 		}
 
 		static void UpdateDate(int id)

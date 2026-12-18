@@ -38,8 +38,8 @@ public static partial class Data
 				Date = DateTime.Now
 			});
 			if (affectedRows < 1)
-				return new(1, "Something went wrong when trying to insert a notification!");
-			return new(0, null);
+				return new(1, false, "Something went wrong when trying to insert a notification!");
+			return new(0, true, null);
 		}
 
 		public static void SetRead(int id)
