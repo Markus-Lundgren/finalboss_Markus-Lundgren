@@ -28,8 +28,8 @@ public static partial class Data
 			using var db = GetDBConnection();
 			string query = "INSERT INTO Category(Name, ParentId) VALUES(@Name, @ParentId)";
 			if (db.Execute(query, new { Name = name, ParentId = parentId }) < 1)
-				return new(1, "Something went wrong when trying to insert a new category. Check the database!");
-			return new(0, null);
+				return new(1, false, "Something went wrong when trying to insert a new category. Check the database!");
+			return new(0, true, null);
 		}
 	}
 }
