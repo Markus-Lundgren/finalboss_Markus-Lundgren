@@ -1,5 +1,8 @@
 # Auktion
 
+Last project in course OOP1
+The intention was to create an auction system console application with accounts, auction creation and bidding capabilities.
+
 [![SQL Visualizer](/DB_SCHEMA.png)](/DB_SCHEMA.png)
 
 ## Short description
