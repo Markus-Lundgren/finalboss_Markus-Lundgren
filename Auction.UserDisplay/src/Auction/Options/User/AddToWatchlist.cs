@@ -20,7 +20,7 @@ public class AddToWatchlist : IMenuOption
 		}
 
 		Response r = Data.AuctionWatchList.Add(GlobalAuction.Auction.Id, GlobalUser.User.Id);
-		if (r.Code == 1)
+		if (!r.HasSucceeded)
 			Helper.ReadAndPause(r.Message);
 		return;
 	}

@@ -66,7 +66,7 @@ public class CreateUser : IMenuOption
 
 		Response r = Data.Users.Create(u);
 
-		if (r.Code == 1)
+		if (!r.HasSucceeded)
 		{
 			Helper.ReadAndPause(r.Message);
 			return;

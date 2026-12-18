@@ -15,11 +15,11 @@ public class Login : IMenuOption
 		string email = Console.ReadLine()!;
 		string password = Helper.GetPassword();
 
-		Response response = Data.Users.Login(email.ToLower().Trim(), password, out User? user);
+		Response r = Data.Users.Login(email.ToLower().Trim(), password, out User? user);
 
-		if (response.Code == 1)
+		if (!r.HasSucceeded)
 		{
-			Helper.ReadAndPause(response.Message);
+			Helper.ReadAndPause(r.Message);
 			return;
 		}
 		if (user is not null)

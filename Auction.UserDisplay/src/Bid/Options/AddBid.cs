@@ -58,7 +58,7 @@ public class AddBid : IMenuOption
 		};
 
 		Response r = Data.Bids.CreateBidForAuction(bid);
-		if (r.Code == 1)
+		if (!r.HasSucceeded)
 		{
 			Helper.ReadAndPause(r.Message);
 			return;
